@@ -4,6 +4,8 @@ A mod for **Probably Stolen** (game version 0.46D).
 
 Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and make hand-rolled cigarettes, Cuban cigarettes, corn husk cigarettes and cigars to sell or smoke. Corn also gives ears to feed your animals and kernels to pop into popcorn. Seeds, papers and tools come from the game's own sellers.
 
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388)** or download the zip from [Releases](https://github.com/LuizAugustoBertiDalBello/TobaccoExpansion/releases).
+
 ![Tobacco Expansion](workshop/preview.png)
 
 ## What the mod adds
@@ -76,8 +78,8 @@ The Retired Farmer's and Retired Gunsmith's counters are already full of base-ga
 Up to 1.3.0 the items came from Wild Network contacts; those were removed in 1.4.0. Saves that bought those contacts still work: the game ignores entries no mod defines.
 
 ## Install
-- **Steam Workshop:** subscribe, then in the game open **Mods** → select *Tobacco Expansion* under INACTIVE → **Activate** → restart the game.
-- **By hand:** put the mod folder at `<game>\Mods\TobaccoExpansion` and activate it the same way.
+- **Steam Workshop:** [subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388), then in the game open **Mods** → select *Tobacco Expansion* under INACTIVE → **Activate** → restart the game.
+- **By hand:** download `TobaccoExpansion-<version>.zip` from [Releases](https://github.com/LuizAugustoBertiDalBello/TobaccoExpansion/releases) and extract it into `<game>\Mods` (you get `Mods\TobaccoExpansion`), then activate it the same way.
 
 If you turn the mod off, don't save in that session: the game replaces the mod's items with placeholders.
 
