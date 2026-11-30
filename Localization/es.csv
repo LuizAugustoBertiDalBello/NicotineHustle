@@ -1,0 +1,78 @@
+# clave,valor  (el juego separa en la primera coma; el código rellena {0} {1})
+plant_tobacco_name,Tabaco
+plant_corn_name,Maíz
+item_tobacco_seed_name,Semilla de tabaco
+item_tobacco_seed_desc,Plántala en un sistema hidropónico. Da hojas de tabaco anchas en unas 4 noches. Necesita mucha agua.
+item_tobacco_leaf_name,Hoja de tabaco verde
+item_tobacco_leaf_desc,Recién cosechada. Se cura sola tras 2 noches en la tienda, o en 1 noche dentro de un Madurabién con energía.
+item_tobacco_leaf_cured_name,Hoja de tabaco curada
+item_tobacco_leaf_cured_desc,Dorada y seca. Líala con papel de liar o con chala seca, o prensa tres en un molde de puros. Fermenta como tabaco negro en un Madurabién con energía.
+item_tobacco_leaf_fermented_name,Hoja de tabaco fermentada
+item_tobacco_leaf_fermented_desc,Oscura y fuerte, fermentada en el Madurabién. Con papel de liar se hacen cigarrillos cubanos; tres en un molde de puros hacen un puro cubano.
+item_rolling_papers_name,Papel de liar
+item_rolling_papers_desc,Arrastra una hoja de tabaco curada sobre el librillo (o selecciona el librillo y haz clic en la hoja) para liar cigarrillos. Con una hoja fermentada salen cigarrillos cubanos.
+item_rolling_papers_flavor,Más fino que una disculpa oficial de la estación.
+item_hand_rolled_cigarettes_name,Cigarrillos liados a mano
+item_hand_rolled_cigarettes_desc,Liados en la trastienda. Los clientes que buscan sustancias los compran. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlos.
+item_hand_rolled_cigarettes_flavor,Sin marca. Sin precinto. Sin preguntas.
+item_cuban_cigarettes_name,Cigarrillos cubanos
+item_cuban_cigarettes_desc,Tabaco negro sin filtro, liado con hojas fermentadas. Más fuertes y más caros que los liados normales. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlos.
+item_cuban_cigarettes_flavor,Tabaco negro. Hemingway lo aprobaría.
+item_corn_seed_name,Semilla de maíz
+item_corn_seed_desc,Plántala en un sistema hidropónico. Da mazorcas y chala en unas 3 noches. Resistente.
+item_corn_husks_name,Chala seca
+item_corn_husks_desc,Arrastra una hoja de tabaco curada sobre el manojo (o selecciona el manojo y haz clic en la hoja) para liar cigarros de chala.
+item_corn_husks_flavor,Seca, crujiente y justo lo bastante ancha para un paieiro.
+item_husk_cigarettes_name,Cigarros de chala
+item_husk_cigarettes_desc,Tabaco fuerte liado en hoja de maíz seca y atado con hilo, al estilo del paieiro brasileño. Los clientes que buscan sustancias los compran. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlos.
+item_husk_cigarettes_flavor,Se lían despacio. Se fuman más despacio.
+item_corn_ear_name,Mazorca de maíz
+item_corn_ear_desc,Comida. Los animales se la comen en su jaula o desde un dispensador de pienso, y los compradores de comida la quieren. Actívala para desgranar el maíz y hacer palomitas.
+item_corn_ear_flavor,Dulce, amarilla y cultivada bajo una lámpara.
+item_popcorn_name,Palomitas
+item_popcorn_desc,Una caja de palomitas, servidas desde una botella. Un aperitivo para los compradores de comida y de antojos.
+item_popcorn_flavor,Saben mejor con el drama ajeno.
+item_corn_kernels_name,Granos de maíz
+item_corn_kernels_desc,Desgranados de la mazorca. Los animales también se los comen. Arrástralos sobre una botella vacía (un botellín de cerveza vacío o una botella de agua sin agua) para hacer palomitas en una placa calefactora.
+item_corn_kernels_flavor,Pequeños, duros y llenos de potencial.
+item_kernel_bottle_name,Botella de granos de maíz
+item_kernel_bottle_desc,Ponla en el hueco de recipiente de una placa calefactora y enciéndela: los granos estallan y la botella se llena de palomitas.
+item_kernel_bottle_flavor,Agítala. Suena.
+item_popcorn_bottle_name,Botella de palomitas
+item_popcorn_bottle_desc,Una botella llena de palomitas. Un aperitivo para los compradores de comida y de antojos. Actívala para pasar las palomitas a una caja y recuperar la botella.
+item_popcorn_bottle_flavor,Sacar las últimas es el verdadero juego.
+tooltip_corn_shell_hint,Actívala para desgranar el maíz
+tooltip_kernels_hint,Arrástralos sobre una botella vacía para llenarla
+tooltip_popcorn_bottle_hint,Actívala para pasarlas a una caja y quedarte la botella
+mold_panel_leaves,Hojas
+mold_button_roll,Enrollar puro
+mold_need_leaves,El molde necesita {0} hojas de tabaco curadas.
+tooltip_corn_popping,En la placa calefactora: estallando {0}%
+tooltip_corn_popcorn_hint,Se convierte en palomitas en una placa calefactora encendida
+item_cigar_name,Puro artesanal
+item_cigar_desc,Tres hojas curadas prensadas en un molde. Gana valor con el tiempo, más rápido dentro de un Madurabién con energía. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlo.
+item_cigar_flavor,Tripa, capote y capa, todo de la trastienda.
+item_cuban_cigar_name,Puro cubano
+item_cuban_cigar_desc,Liado con tres hojas fermentadas. Un lujo que gana valor con el tiempo, más rápido dentro de un Madurabién con energía. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlo.
+item_cuban_cigar_flavor,La anilla dice La Habana. La estación dice otra cosa.
+item_cigar_mold_name,Molde de puros
+item_cigar_mold_desc,Ábrelo y pon {0} hojas de tabaco curadas (o arrástralas sobre el molde), luego pulsa Enrollar puro. {0} hojas fermentadas hacen un puro cubano.
+item_cigar_mold_flavor,Cedro, alisado por las manos de otro.
+tooltip_leaf_curing,Curando: {0}/{1} noches
+tooltip_leaf_cured,Curada - lista para liar
+tooltip_leaf_fermented,Fermentada - tabaco negro
+tooltip_leaf_fermenting,Fermentando: {0}/{1} días
+tooltip_leaf_fermenting_hint,Fermenta en el Madurabién mientras tenga energía
+tooltip_leaf_ferment_hint,Fermenta como tabaco negro en un Madurabién con energía
+tooltip_papers_left,Papeles restantes: {0}
+tooltip_husks_left,Chala restante: {0}
+tooltip_mold_leaves,Hojas en el molde: {0}/{1}
+tooltip_mold_fermented,Fermentadas: {0}
+tooltip_cigar_in_agewell,En el Madurabién: envejece más rápido mientras tenga energía
+tooltip_leaf_agewell_hint,Se cura en 1 noche dentro de un Madurabién con energía
+tooltip_leaf_in_agewell,En el Madurabién: se cura esta noche si la máquina tiene energía
+item_counterfeit_box_name,Caja Hemingway impresa
+item_counterfeit_box_desc,Una caja Hemingway falsa y vacía. Arrastra un paquete de cigarrillos liados a mano o cubanos sobre ella (o selecciona la caja y haz clic en el paquete) para empaquetarlos como Paquete de cigarrillos Hemingway (falsificación).
+item_counterfeit_box_flavor,El precinto es una pegatina. La pegatina está torcida.
+item_box_chip_name,Microchip de impresión 3D (caja Hemingway, {0})
+item_box_chip_desc,Un plano para la impresora 3D que imprime cajas Hemingway falsas y vacías. Usa filamentos 3D.

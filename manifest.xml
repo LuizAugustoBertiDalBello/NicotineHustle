@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Read by the game's ModLoader. <ID>, <Assemblies> and <Capabilities> are required.
+  The ID is final: players' activation and approval are keyed by it (saves are not),
+  so changing it would make everyone activate and approve the mod again.
+  The code reads the ID from here.
+  No capabilities: the mod only adds items and Harmony patches on game code
+  (sprites, the AgeWell, the Heating Plate and the stock of a few sellers).
+-->
+<Mod>
+  <ID>tobacco_expansion</ID>
+  <Name>Tobacco Expansion</Name>
+  <Author>LuizAugustoBertiDalBello</Author>
+  <ModVersion>1.5.1</ModVersion>
+  <Description>Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and make hand-rolled cigarettes, Cuban cigarettes, corn husk cigarettes and cigars that age like wine. Corn also gives ears to feed your animals and kernels to pop into bottles of popcorn on a Heating Plate. Seeds, rolling papers, the cigar mold and a fake-box printer chip are sold by the game's own farmers and the Retired Gunsmith. / Plante tabaco e milho, cure e fermente as folhas e faça cigarros, cigarros cubanos, paieiros e charutos. O milho também alimenta os animais e vira pipoca.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>TobaccoExpansion.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Mod>

@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+__pycache__/
+
+# Made by the Workshop uploader on the PC that publishes the mod
+published_id.txt
+first_upload_pending.txt
+steam_appid.txt
+steam_api64.dll

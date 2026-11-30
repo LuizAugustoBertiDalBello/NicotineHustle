@@ -1,0 +1,78 @@
+# key,value  (the game splits on the first comma; {0} {1} are filled in by the code)
+plant_tobacco_name,Tobacco
+plant_corn_name,Corn
+item_tobacco_seed_name,Tobacco Seed
+item_tobacco_seed_desc,Plant it in a Hydroponic System. Grows broad tobacco leaves in about 4 nights. Thirsty.
+item_tobacco_leaf_name,Green Tobacco Leaf
+item_tobacco_leaf_desc,Freshly harvested. Cures by itself after 2 nights in the shop, or in 1 night inside a powered AgeWell.
+item_tobacco_leaf_cured_name,Cured Tobacco Leaf
+item_tobacco_leaf_cured_desc,Golden and dry. Roll it with Rolling Papers or Dried Corn Husks, or press three in a Cigar Mold. Ferments into dark tobacco in a powered AgeWell.
+item_tobacco_leaf_fermented_name,Fermented Tobacco Leaf
+item_tobacco_leaf_fermented_desc,Dark and strong, fermented in the AgeWell. Rolling Papers turn it into Cuban cigarettes; three in a Cigar Mold make a Cuban cigar.
+item_rolling_papers_name,Rolling Papers
+item_rolling_papers_desc,Drag a cured tobacco leaf onto the booklet (or select the booklet and click the leaf) to roll cigarettes. A fermented leaf rolls Cuban cigarettes.
+item_rolling_papers_flavor,Thinner than a station-issue apology.
+item_hand_rolled_cigarettes_name,Hand-Rolled Cigarettes
+item_hand_rolled_cigarettes_desc,Rolled in the back of the shop. Customers looking for substances will buy them. Only smokers (Nicotine Addiction perk) can smoke them.
+item_hand_rolled_cigarettes_flavor,No brand. No seal. No questions.
+item_cuban_cigarettes_name,Cuban Cigarettes
+item_cuban_cigarettes_desc,Unfiltered dark tobacco, rolled from fermented leaves. Stronger and pricier than plain hand-rolled ones. Only smokers (Nicotine Addiction perk) can smoke them.
+item_cuban_cigarettes_flavor,Black tobacco. Hemingway would approve.
+item_corn_seed_name,Corn Seed
+item_corn_seed_desc,Plant it in a Hydroponic System. Gives ears of corn and husks in about 3 nights. Hardy.
+item_corn_husks_name,Dried Corn Husks
+item_corn_husks_desc,Drag a cured tobacco leaf onto the bundle (or select the bundle and click the leaf) to roll corn husk cigarettes (paieiros).
+item_corn_husks_flavor,Dry, rustling and just wide enough for a paieiro.
+item_husk_cigarettes_name,Corn Husk Cigarettes
+item_husk_cigarettes_desc,Paieiros: strong tobacco rolled in dried corn husk and tied with string. Customers looking for substances will buy them. Only smokers (Nicotine Addiction perk) can smoke them.
+item_husk_cigarettes_flavor,Rolled slow. Smoked slower.
+item_corn_ear_name,Ear of Corn
+item_corn_ear_desc,Food. Animals eat it from their cage or a Livestock Feed Dispenser, and food buyers want it. Activate it to shell the kernels for popcorn.
+item_corn_ear_flavor,Sweet, yellow and grown under a lamp.
+item_popcorn_name,Popcorn
+item_popcorn_desc,A box of popcorn, poured from a bottle. A snack for buyers of food and treats.
+item_popcorn_flavor,Best eaten during somebody else's drama.
+item_corn_kernels_name,Corn Kernels
+item_corn_kernels_desc,Shelled off the ear. Animals eat them too. Drag them onto an empty bottle (an Empty Beer Bottle, or a water bottle with no water left) to make popcorn on a Heating Plate.
+item_corn_kernels_flavor,Small, hard and full of potential.
+item_kernel_bottle_name,Bottle of Corn Kernels
+item_kernel_bottle_desc,Put it in the container slot of a Heating Plate and turn the plate on: the kernels pop and the bottle fills with popcorn.
+item_kernel_bottle_flavor,Shake it. It rattles.
+item_popcorn_bottle_name,Bottle of Popcorn
+item_popcorn_bottle_desc,A bottle stuffed with popcorn. A snack for buyers of food and treats. Activate it to pour the popcorn into a box and get the bottle back.
+item_popcorn_bottle_flavor,Getting the last ones out is the real game.
+tooltip_corn_shell_hint,Activate it to shell the kernels
+tooltip_kernels_hint,Drag onto an empty bottle to fill it
+tooltip_popcorn_bottle_hint,Activate it to pour into a box and keep the bottle
+mold_panel_leaves,Leaves
+mold_button_roll,Roll Cigar
+mold_need_leaves,The mold needs {0} cured tobacco leaves.
+tooltip_corn_popping,On the Heating Plate: popping {0}%
+tooltip_corn_popcorn_hint,Pops into popcorn on a Heating Plate that is turned on
+item_cigar_name,Hand-Rolled Cigar
+item_cigar_desc,Three cured leaves pressed in a mold. Gains value as it ages, faster inside a powered AgeWell. Only smokers (Nicotine Addiction perk) can smoke it.
+item_cigar_flavor,Filler, binder and wrapper, all from the back room.
+item_cuban_cigar_name,Cuban Cigar
+item_cuban_cigar_desc,Rolled from three fermented leaves. A luxury that gains value as it ages, faster inside a powered AgeWell. Only smokers (Nicotine Addiction perk) can smoke it.
+item_cuban_cigar_flavor,The band says Havana. The station says otherwise.
+item_cigar_mold_name,Cigar Mold
+item_cigar_mold_desc,Open it and put in {0} cured tobacco leaves (or drag them onto the mold), then press Roll Cigar. {0} fermented leaves make a Cuban cigar.
+item_cigar_mold_flavor,Cedar, worn smooth by somebody else's hands.
+tooltip_leaf_curing,Curing: {0}/{1} nights
+tooltip_leaf_cured,Cured - ready to roll
+tooltip_leaf_fermented,Fermented - dark tobacco
+tooltip_leaf_fermenting,Fermenting: {0}/{1} days
+tooltip_leaf_fermenting_hint,Ferments in the AgeWell while it has power
+tooltip_leaf_ferment_hint,Ferments into dark tobacco in a powered AgeWell
+tooltip_papers_left,Papers left: {0}
+tooltip_husks_left,Husks left: {0}
+tooltip_mold_leaves,Leaves in the mold: {0}/{1}
+tooltip_mold_fermented,Fermented: {0}
+tooltip_cigar_in_agewell,In the AgeWell: ages faster while it has power
+tooltip_leaf_agewell_hint,Cures in 1 night inside a powered AgeWell
+tooltip_leaf_in_agewell,In the AgeWell: cures tonight if the machine has power
+item_counterfeit_box_name,Printed Hemingway Box
+item_counterfeit_box_desc,An empty fake Hemingway box. Drag a bundle of Hand-Rolled or Cuban Cigarettes onto it (or select the box and click the bundle) to pack a counterfeit Pack of Hemingway Cigarettes.
+item_counterfeit_box_flavor,The seal is a sticker. The sticker is crooked.
+item_box_chip_name,3D Printer Chip (x{0} Hemingway Box)
+item_box_chip_desc,A 3D Printer blueprint for empty fake Hemingway boxes. Uses 3D Printing Filament.

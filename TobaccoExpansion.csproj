@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Unity 2021.3 (Mono) loads .NET Standard 2.1 assemblies; other Workshop mods use it too. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>TobaccoExpansion</AssemblyName>
+    <RootNamespace>TobaccoExpansion</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>1.5.1</Version>
+    <DebugType>portable</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Where the game is installed. Override with: dotnet build -p:GamePath="E:\Games\Probably Stolen" -->
+    <GamePath Condition="'$(GamePath)' == ''">D:\SteamLibrary\steamapps\common\Probably Stolen</GamePath>
+    <GameManaged Condition="'$(GameManaged)' == ''">$(GamePath)\Probably Stolen_Data\Managed</GameManaged>
+    <ModInstallDir>$(GamePath)\Mods\TobaccoExpansion</ModInstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Compile against the game's own DLLs; never copy them into the mod folder
+       (the game refuses mods that ship their own copy of a game assembly). -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameManaged)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModRootFile Include="manifest.xml;preview.png" />
+    <ModTexture Include="Textures\Items\*.png" />
+    <ModLocalization Include="Localization\*.csv" />
+  </ItemGroup>
+
+  <!-- After every build, copy the mod into <game>\Mods\TobaccoExpansion.
+       Skip with: dotnet build -p:InstallMod=false -->
+  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false' And Exists('$(GamePath)\Mods')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModInstallDir)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="@(ModRootFile)" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="@(ModTexture)" DestinationFolder="$(ModInstallDir)\Textures\Items" />
+    <Copy SourceFiles="@(ModLocalization)" DestinationFolder="$(ModInstallDir)\Localization" />
+    <Message Importance="high" Text="Tobacco Expansion installed to $(ModInstallDir)" />
+  </Target>
+
+</Project>
