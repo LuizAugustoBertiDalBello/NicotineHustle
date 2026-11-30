@@ -446,7 +446,7 @@ def cuban_cigarettes():
 
 
 def husk_cigarettes(seed=11):
-    """Paieiros: thick corn husk sticks with ribbed straw wrappers, tied with string."""
+    """Corn husk cigarettes: thick corn husk sticks with ribbed straw wrappers, tied with string."""
     rnd = random.Random(seed)
     img = new(32, 32)
     for i in range(5):
@@ -1051,7 +1051,7 @@ def preview_wide(parts):
 
     # bottom: what you make
     cigars = stack([sprite("cigar", 3), sprite("cuban_cigar", 3)], 8)
-    row([sprite("cigs", 3), sprite("cuban_cigs", 3), sprite("paieiros", 3), cigars, sprite("box", 3),
+    row([sprite("cigs", 3), sprite("cuban_cigs", 3), sprite("husk_cigs", 3), cigars, sprite("box", 3),
          sprite("popcorn_bottle", 2), sprite("popcorn", 3)], 238, 18, align="bottom")
     return bg
 
@@ -1073,7 +1073,7 @@ def main():
         "rack_cigar": rack_cigar(),
         "box": counterfeit_box(),
         "cuban_cigs": cuban_cigarettes(),
-        "paieiros": husk_cigarettes(),
+        "husk_cigs": husk_cigarettes(),
         "corn_seed": corn_seed_packet(),
         "husks": corn_husks(),
         "corn_plant": corn_plant_overlay(),
@@ -1103,7 +1103,7 @@ def main():
         "cigs": "tbx_hand_rolled_cigarettes",
         "icon": "tbx_icon_tobacco",
         "cuban_cigs": "tbx_cuban_cigarettes",
-        "paieiros": "tbx_husk_cigarettes",
+        "husk_cigs": "tbx_husk_cigarettes",
         "corn_seed": "tbx_corn_seed",
         "husks": "tbx_corn_husks",
         "corn_plant": "tbx_corn_husks_p",

@@ -22,9 +22,9 @@ item_corn_seed_name,Semilla de maíz
 item_corn_seed_desc,Plántala en un sistema hidropónico. Da mazorcas y chala en unas 3 noches. Resistente.
 item_corn_husks_name,Chala seca
 item_corn_husks_desc,Arrastra una hoja de tabaco curada sobre el manojo (o selecciona el manojo y haz clic en la hoja) para liar cigarros de chala.
-item_corn_husks_flavor,Seca, crujiente y justo lo bastante ancha para un paieiro.
+item_corn_husks_flavor,Seca, crujiente y justo lo bastante ancha para liar un cigarro.
 item_husk_cigarettes_name,Cigarros de chala
-item_husk_cigarettes_desc,Tabaco fuerte liado en hoja de maíz seca y atado con hilo, al estilo del paieiro brasileño. Los clientes que buscan sustancias los compran. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlos.
+item_husk_cigarettes_desc,Tabaco fuerte liado en hoja de maíz seca y atado con hilo. Los clientes que buscan sustancias los compran. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlos.
 item_husk_cigarettes_flavor,Se lían despacio. Se fuman más despacio.
 item_corn_ear_name,Mazorca de maíz
 item_corn_ear_desc,Comida. Los animales se la comen en su jaula o desde un dispensador de pienso, y los compradores de comida la quieren. Actívala para desgranar el maíz y hacer palomitas.

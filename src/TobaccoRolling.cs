@@ -10,7 +10,7 @@ namespace TobaccoExpansion
     ///
     ///  * papers + cured leaf     -> Hand-Rolled Cigarettes
     ///  * papers + fermented leaf -> Cuban Cigarettes
-    ///  * husks  + any cured leaf -> Corn Husk Cigarettes ("paieiros")
+    ///  * husks  + any cured leaf -> Corn Husk Cigarettes
     /// </summary>
     internal static class TobaccoRolling
     {

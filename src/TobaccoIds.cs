@@ -17,7 +17,7 @@ namespace TobaccoExpansion
         public const string CubanCigarettes = "tbx_cuban_cigarettes";
         public const string CornSeed = "tbx_corn_seed";
         public const string CornHusks = "tbx_corn_husks";
-        public const string HuskCigarettes = "tbx_husk_cigarettes";   // "paieiros" (palheiros)
+        public const string HuskCigarettes = "tbx_husk_cigarettes";   // corn husk cigarettes
         public const string Cigar = "tbx_cigar";
         public const string CubanCigar = "tbx_cuban_cigar";
         public const string CigarMold = "tbx_cigar_mold";

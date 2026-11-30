@@ -4,8 +4,6 @@ A mod for **Probably Stolen** (game version 0.46D).
 
 Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and make hand-rolled cigarettes, Cuban cigarettes, corn husk cigarettes and cigars to sell or smoke. Corn also gives ears to feed your animals and kernels to pop into popcorn. Seeds, papers and tools come from the game's own sellers.
 
-*Leia em português: [README.pt-BR.md](README.pt-BR.md)*
-
 ![Tobacco Expansion](workshop/preview.png)
 
 ## What the mod adds

@@ -21,10 +21,10 @@ item_cuban_cigarettes_flavor,Black tobacco. Hemingway would approve.
 item_corn_seed_name,Corn Seed
 item_corn_seed_desc,Plant it in a Hydroponic System. Gives ears of corn and husks in about 3 nights. Hardy.
 item_corn_husks_name,Dried Corn Husks
-item_corn_husks_desc,Drag a cured tobacco leaf onto the bundle (or select the bundle and click the leaf) to roll corn husk cigarettes (paieiros).
-item_corn_husks_flavor,Dry, rustling and just wide enough for a paieiro.
+item_corn_husks_desc,Drag a cured tobacco leaf onto the bundle (or select the bundle and click the leaf) to roll corn husk cigarettes.
+item_corn_husks_flavor,Dry, rustling and just wide enough to roll a smoke.
 item_husk_cigarettes_name,Corn Husk Cigarettes
-item_husk_cigarettes_desc,Paieiros: strong tobacco rolled in dried corn husk and tied with string. Customers looking for substances will buy them. Only smokers (Nicotine Addiction perk) can smoke them.
+item_husk_cigarettes_desc,Strong tobacco rolled in dried corn husk and tied with string. Customers looking for substances will buy them. Only smokers (Nicotine Addiction perk) can smoke them.
 item_husk_cigarettes_flavor,Rolled slow. Smoked slower.
 item_corn_ear_name,Ear of Corn
 item_corn_ear_desc,Food. Animals eat it from their cage or a Livestock Feed Dispenser, and food buyers want it. Activate it to shell the kernels for popcorn.

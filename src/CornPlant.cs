@@ -4,8 +4,8 @@ namespace TobaccoExpansion
 {
     /// <summary>
     /// Corn. A harvest gives ears of corn (food: animals eat them, and they pop into popcorn on
-    /// a Heating Plate) and bundles of dried husks for rolling corn husk cigarettes
-    /// ("paieiros"). Plain data in PlantRegistry, like the tobacco crop.
+    /// a Heating Plate) and bundles of dried husks for rolling corn husk cigarettes.
+    /// Plain data in PlantRegistry, like the tobacco crop.
     /// </summary>
     internal static class CornPlant
     {

@@ -152,7 +152,7 @@ namespace TobaccoExpansion
             ConsumableHelper.InitNicotine(item, nicotine);
         }
 
-        // ------------------------------------------------------- corn / paieiros --
+        // ---------------------------------------------- corn / husk cigarettes --
 
         private static GameItem CreateCornSeed()
         {
