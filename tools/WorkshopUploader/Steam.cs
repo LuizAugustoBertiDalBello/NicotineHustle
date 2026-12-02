@@ -12,7 +12,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-namespace TobaccoWorkshopUploader
+namespace NicotineHustleWorkshopUploader
 {
     internal sealed class SteamException : Exception
     {

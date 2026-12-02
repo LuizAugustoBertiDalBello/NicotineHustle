@@ -1,4 +1,4 @@
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Counterfeit Hemingway packs from your own tobacco.

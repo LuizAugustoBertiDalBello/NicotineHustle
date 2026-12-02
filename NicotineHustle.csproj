@@ -3,12 +3,12 @@
   <PropertyGroup>
     <!-- Unity 2021.3 (Mono) loads .NET Standard 2.1 assemblies; other Workshop mods use it too. -->
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>TobaccoExpansion</AssemblyName>
-    <RootNamespace>TobaccoExpansion</RootNamespace>
+    <AssemblyName>NicotineHustle</AssemblyName>
+    <RootNamespace>NicotineHustle</RootNamespace>
     <LangVersion>9.0</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>1.5.1</Version>
+    <Version>1.6.0</Version>
     <DebugType>portable</DebugType>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -16,7 +16,7 @@
     <!-- Where the game is installed. Override with: dotnet build -p:GamePath="E:\Games\Probably Stolen" -->
     <GamePath Condition="'$(GamePath)' == ''">D:\SteamLibrary\steamapps\common\Probably Stolen</GamePath>
     <GameManaged Condition="'$(GameManaged)' == ''">$(GamePath)\Probably Stolen_Data\Managed</GameManaged>
-    <ModInstallDir>$(GamePath)\Mods\TobaccoExpansion</ModInstallDir>
+    <ModInstallDir>$(GamePath)\Mods\NicotineHustle</ModInstallDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -50,7 +50,7 @@
     <ModLocalization Include="Localization\*.csv" />
   </ItemGroup>
 
-  <!-- After every build, copy the mod into <game>\Mods\TobaccoExpansion.
+  <!-- After every build, copy the mod into <game>\Mods\NicotineHustle.
        Skip with: dotnet build -p:InstallMod=false -->
   <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' != 'false' And Exists('$(GamePath)\Mods')">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModInstallDir)" />
@@ -58,7 +58,7 @@
     <Copy SourceFiles="@(ModRootFile)" DestinationFolder="$(ModInstallDir)" />
     <Copy SourceFiles="@(ModTexture)" DestinationFolder="$(ModInstallDir)\Textures\Items" />
     <Copy SourceFiles="@(ModLocalization)" DestinationFolder="$(ModInstallDir)\Localization" />
-    <Message Importance="high" Text="Tobacco Expansion installed to $(ModInstallDir)" />
+    <Message Importance="high" Text="Nicotine Hustle installed to $(ModInstallDir)" />
   </Target>
 
 </Project>

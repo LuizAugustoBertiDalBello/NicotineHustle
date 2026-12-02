@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace TobaccoExpansion.Patches
+namespace NicotineHustle.Patches
 {
     /// <summary>
     /// While a seed grows, MachineHydroponic draws the crop

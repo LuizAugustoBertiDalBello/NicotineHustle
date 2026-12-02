@@ -1,6 +1,6 @@
 using System;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// The tobacco crop. Hydroponic plants are plain data in PlantRegistry, so no patch

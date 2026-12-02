@@ -1,12 +1,12 @@
-# Tobacco Expansion
+# Nicotine Hustle
 
-A mod for **Probably Stolen** (game version 0.46D).
+A mod for **Probably Stolen** (game version 0.46D). Up to version 1.5.1 it was called *Tobacco Expansion*.
 
 Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and make hand-rolled cigarettes, Cuban cigarettes, corn husk cigarettes and cigars to sell or smoke. Corn also gives ears to feed your animals and kernels to pop into popcorn. Seeds, papers and tools come from the game's own sellers.
 
-**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388)** or download the zip from [Releases](https://github.com/LuizAugustoBertiDalBello/TobaccoExpansion/releases).
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388)** or download the zip from [Releases](https://github.com/LuizAugustoBertiDalBello/NicotineHustle/releases).
 
-![Tobacco Expansion](workshop/preview.png)
+![Nicotine Hustle](workshop/preview.png)
 
 ## What the mod adds
 
@@ -78,8 +78,8 @@ The Retired Farmer's and Retired Gunsmith's counters are already full of base-ga
 Up to 1.3.0 the items came from Wild Network contacts; those were removed in 1.4.0. Saves that bought those contacts still work: the game ignores entries no mod defines.
 
 ## Install
-- **Steam Workshop:** [subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388), then in the game open **Mods** → select *Tobacco Expansion* under INACTIVE → **Activate** → restart the game.
-- **By hand:** download `TobaccoExpansion-<version>.zip` from [Releases](https://github.com/LuizAugustoBertiDalBello/TobaccoExpansion/releases) and extract it into `<game>\Mods` (you get `Mods\TobaccoExpansion`), then activate it the same way.
+- **Steam Workshop:** [subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388), then in the game open **Mods** → select *Nicotine Hustle* under INACTIVE → **Activate** → restart the game.
+- **By hand:** download `NicotineHustle-<version>.zip` from [Releases](https://github.com/LuizAugustoBertiDalBello/NicotineHustle/releases) and extract it into `<game>\Mods` (you get `Mods\NicotineHustle`), then activate it the same way.
 
 If you turn the mod off, don't save in that session: the game replaces the mod's items with placeholders.
 
@@ -94,7 +94,7 @@ If you turn the mod off, don't save in that session: the game replaces the mod's
    - *Tobacco: ferment all cured leaves now*: ferments every cured leaf at once
 3. Delete `dev.txt` when you're done.
 
-Log: `%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`. Look for `[Tobacco Expansion]` and `[ModLoader]`.
+Log: `%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`. Look for `[Nicotine Hustle]` and `[ModLoader]`.
 
 ## Build
 Needs the .NET SDK 6 or newer. In the project folder:
@@ -103,7 +103,7 @@ Needs the .NET SDK 6 or newer. In the project folder:
 dotnet build -c Release
 ```
 
-The project compiles against the game's DLLs and copies the finished mod to `<game>\Mods\TobaccoExpansion`. The default game path is `D:\SteamLibrary\steamapps\common\Probably Stolen`. If yours is different:
+The project compiles against the game's DLLs and copies the finished mod to `<game>\Mods\NicotineHustle`. The default game path is `D:\SteamLibrary\steamapps\common\Probably Stolen`. If yours is different:
 
 ```
 dotnet build -c Release -p:GamePath="E:\Games\Probably Stolen"
@@ -114,18 +114,19 @@ Close the game before building (it locks the DLL while it runs). To redraw the s
 ## Publishing to the Steam Workshop
 The game has no uploader, and its mod scanner refuses mods that publish to the Workshop, so `tools/WorkshopUploader` is a small standalone uploader. It talks to the Steam app that is already open and signed in, through the game's own `steam_api64.dll`, so it never handles a password.
 
-1. Build it: `dotnet build -c Release tools/WorkshopUploader` (output: `tools/WorkshopUploader/bin/TobaccoWorkshopUploader.exe`, .NET Framework 4.7.2, which ships with Windows 10 and 11).
-2. Make a folder next to the game's `Mods` folder (for example `<game>\Tobacco Expansion Workshop`) with:
-   - `TobaccoWorkshopUploader.exe` and its `.exe.config`
+1. Build it: `dotnet build -c Release tools/WorkshopUploader` (output: `tools/WorkshopUploader/bin/NicotineHustleWorkshopUploader.exe`, .NET Framework 4.7.2, which ships with Windows 10 and 11).
+2. Make a folder next to the game's `Mods` folder (for example `<game>\Nicotine Hustle Workshop`) with:
+   - `NicotineHustleWorkshopUploader.exe` and its `.exe.config`
    - `steam_api64.dll`, copied from `<game>\Probably Stolen_Data\Plugins\x86_64`
    - everything in `workshop/`: `workshop.cfg`, `description.txt`, `changenote.txt`, `preview.png`, `READ ME.txt`
-3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\TobaccoExpansion`. Later runs upload updates to the same item. See `workshop/READ ME.txt`.
+3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\NicotineHustle`. Later runs upload updates to the same item. See `workshop/READ ME.txt`.
 
 ## Project layout
 
 ```
 manifest.xml                  ID, DLL and capabilities (none)
 preview.png                   picture in the game's Mods screen (640x360)
+NicotineHustle.csproj         the project (builds NicotineHustle.dll)
 src/TobaccoMod.cs             entry point (IMod): registers everything in OnEnable
 src/TobaccoIds.cs             every item, sprite and tag id
 src/TobaccoPlant.cs           the tobacco plant (PlantRegistry) and its harvest
@@ -169,7 +170,7 @@ What the official mod system offers (read from the 0.46D `Assembly-CSharp.dll`):
 - **Counterfeiting**: 3D Printer chips are just data (`PRINTER_CHIP_TAG`, required material and target item), so the mod's chip runs on the game's printer without a patch. Packing calls `PreBuiltItemHelper.CounterfeitCigarette()`, the game's function that creates the already-identified counterfeit Hemingway (name with "(Counterfeit)", value 50, visual flaws).
 - **Sellers**: each seller is created by a game function (`StoreClientListSpec.CreateRetiredFarmer` and so on) and puts its stock on the counter in the final action of its greeting dialogue (`PlayerStore.AddDirectSellingItemToTable`). A postfix on each function wraps that final action to add the mod's items, before or after the game's stock.
 - **No capabilities**: the game's scanner only asks permission for files, network, reflection and the like. Harmony patches on game code don't need any.
-- **Mod ID**: `tobacco_expansion` is final. Saves store items by their `tbx_` ids, not by the mod ID, but players' activation and approval are keyed by it, so changing it would make everyone activate and approve the mod again.
+- **Mod ID**: `nicotine_hustle` is final: players' activation and approval are keyed by it. Up to 1.5.1 the ID was `tobacco_expansion`. Saves store items by their `tbx_` ids, which never changed, but each item also remembers which mod its sprite comes from; when a save from before 1.6.0 loads, the mod points those items at the new ID (`TobaccoItems.FixLegacySprite`).
 
 ## Ideas for next versions
 - Cedar cigar boxes to sell cigars in bulk, with aging happening inside.

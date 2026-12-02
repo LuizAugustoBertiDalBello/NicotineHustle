@@ -1,4 +1,4 @@
-// Tobacco Expansion - Steam Workshop uploader for Probably Stolen.
+// Nicotine Hustle - Steam Workshop uploader for Probably Stolen.
 //
 // The game has no uploader of its own, and its mod scanner refuses mods that publish to the
 // Workshop, so this small program does it from outside the game. It uses the Steam app that is
@@ -18,7 +18,7 @@ using System.Linq;
 using System.Text;
 using System.Xml;
 
-namespace TobaccoWorkshopUploader
+namespace NicotineHustleWorkshopUploader
 {
     internal static class Program
     {
@@ -33,7 +33,7 @@ namespace TobaccoWorkshopUploader
         private static int Main(string[] args)
         {
             try { Console.OutputEncoding = Encoding.UTF8; } catch { /* old consoles */ }
-            Console.Title = "Tobacco Expansion - Steam Workshop uploader";
+            Console.Title = "Nicotine Hustle - Steam Workshop uploader";
             string dir = AppDomain.CurrentDomain.BaseDirectory;
             Directory.SetCurrentDirectory(dir); // Steam reads steam_appid.txt from the working folder
 
@@ -71,7 +71,7 @@ namespace TobaccoWorkshopUploader
 
         private static int Run(string dir, bool skipConfirm)
         {
-            Heading("Tobacco Expansion - Steam Workshop uploader");
+            Heading("Nicotine Hustle - Steam Workshop uploader");
 
             // ---- settings and files ----
             string configPath = Path.Combine(dir, ConfigName);

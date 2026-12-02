@@ -1,6 +1,6 @@
 using System;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// The mod's goods are sold by the game's own sellers, not on the Wild Network. A seller

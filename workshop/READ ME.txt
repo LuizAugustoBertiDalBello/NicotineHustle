@@ -1,12 +1,12 @@
-TOBACCO EXPANSION - STEAM WORKSHOP UPLOADER
-===========================================
+NICOTINE HUSTLE - STEAM WORKSHOP UPLOADER
+=========================================
 
 Probably Stolen has no Workshop uploader of its own, so this folder has one.
 It uses the Steam app that is already open and signed in on this PC. It never asks for a password.
 
 FIRST UPLOAD
 1. Open Steam and sign in to the account that owns Probably Stolen. Close the game.
-2. Double-click TobaccoWorkshopUploader.exe.
+2. Double-click NicotineHustleWorkshopUploader.exe.
 3. Check the summary it shows, type Y and press Enter.
 4. When it finishes, Steam opens the new Workshop page. It starts as Private (only you see it).
    Check the page, then use "Visibility" on the right side of the page to make it Public.
@@ -16,14 +16,14 @@ FIRST UPLOAD
 The item id is saved in published_id.txt. Keep that file: it is how later uploads find the same item.
 
 UPDATING THE MOD
-1. Install the new version of the mod in ..\Mods\TobaccoExpansion as usual.
+1. Install the new version of the mod in ..\Mods\NicotineHustle as usual.
 2. Write what changed in changenote.txt ({version} becomes the mod's version).
-3. Double-click TobaccoWorkshopUploader.exe again. It uploads the files, the preview and the change note.
+3. Double-click NicotineHustleWorkshopUploader.exe again. It uploads the files, the preview and the change note.
    The title, description and visibility you set on Steam are kept.
    To also send title, description and tags from this folder, set update_page = yes in workshop.cfg.
 
 FILES
-TobaccoWorkshopUploader.exe   the uploader (source code: tools/WorkshopUploader in the GitHub repository)
+NicotineHustleWorkshopUploader.exe   the uploader (source code: tools/WorkshopUploader in the GitHub repository)
 steam_api64.dll               Steam's library, copied from the game (Probably Stolen_Data\Plugins\x86_64)
 steam_appid.txt               the game's Steam app id (4348910), so Steam knows which Workshop to use
 workshop.cfg                  settings: which folder to upload, title, visibility...

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Lets tobacco into the AgeWell (the wine aging machine). On a night when the machine

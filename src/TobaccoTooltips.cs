@@ -1,4 +1,4 @@
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Extra tooltip lines: curing and fermenting progress on leaves, uses left in papers and

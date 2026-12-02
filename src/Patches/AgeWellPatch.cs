@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace TobaccoExpansion.Patches
+namespace NicotineHustle.Patches
 {
     /// <summary>
     /// MachineWineRack.AgeWell() builds every AgeWell item, including the ones rebuilt

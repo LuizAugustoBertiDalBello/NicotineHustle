@@ -1,4 +1,4 @@
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Buttons in the game's F9 developer panel ("Spawn" tab) to test the mod quickly.

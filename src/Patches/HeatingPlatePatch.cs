@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace TobaccoExpansion.Patches
+namespace NicotineHustle.Patches
 {
     /// <summary>
     /// MachineHeatingPlate.HeatingPlate() builds every Heating Plate (new ones and the ones the

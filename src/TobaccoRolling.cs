@@ -1,6 +1,6 @@
 using System;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Rolling papers and dried corn husks work like the game's other "use on" items (water

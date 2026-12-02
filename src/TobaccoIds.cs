@@ -1,4 +1,4 @@
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Every string id the mod uses, in one place. Item ids are what save files store,

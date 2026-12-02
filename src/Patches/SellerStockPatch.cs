@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace TobaccoExpansion.Patches
+namespace NicotineHustle.Patches
 {
     /// <summary>
     /// One postfix per seller factory. Each factory builds a fresh StoreClient for a visit;

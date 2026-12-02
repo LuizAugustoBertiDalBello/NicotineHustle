@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Keeps a handle on the sprites the game loaded from our Textures/Items folder.

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Entry point. The game's ModLoader finds this class because it implements IMod,
@@ -10,9 +10,12 @@ namespace TobaccoExpansion
     public sealed class TobaccoMod : IMod
     {
         /// <summary>Replaced by the real &lt;ID&gt; from manifest.xml in Init.</summary>
-        internal static string ModId = "tobacco_expansion";
+        internal static string ModId = "nicotine_hustle";
 
-        internal static string ModName = "Tobacco Expansion";
+        /// <summary>The ID up to 1.5.1, when the mod was called Tobacco Expansion.</summary>
+        internal const string LegacyModId = "tobacco_expansion";
+
+        internal static string ModName = "Nicotine Hustle";
 
         private static bool enabled;
 

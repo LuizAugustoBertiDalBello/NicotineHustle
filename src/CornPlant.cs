@@ -1,6 +1,6 @@
 using System;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Corn. A harvest gives ears of corn (food: animals eat them, and they pop into popcorn on

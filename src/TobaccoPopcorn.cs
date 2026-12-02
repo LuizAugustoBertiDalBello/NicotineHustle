@@ -1,6 +1,6 @@
 using System;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// From an ear of corn to popcorn, with the game's own Heating Plate:

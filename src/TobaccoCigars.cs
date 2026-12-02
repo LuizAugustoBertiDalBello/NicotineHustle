@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// Cigars. The Cigar Mold works like the game's wine bottle: it opens a small window with

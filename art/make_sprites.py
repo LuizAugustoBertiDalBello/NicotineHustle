@@ -1,4 +1,4 @@
-"""Generates every sprite of the Tobacco Expansion mod.
+"""Generates every sprite of the Nicotine Hustle mod.
 
 Run:  python make_sprites.py   (needs Pillow)
 Output goes to ../Textures/Items/, ../preview.png (640x360, in-game) and ../workshop/preview.png (1280x720).
@@ -1036,7 +1036,7 @@ def preview_wide(parts):
         ad.line([(3, 1), (5, 3), (3, 5)], fill=hexc("8a8470"))
         return upscale(a, 3)
 
-    title = text("TOBACCO EXPANSION", 3, "d5d2b8")
+    title = text("NICOTINE HUSTLE", 3, "d5d2b8")
     bg.alpha_composite(title, ((W - title.width) // 2, 16))
     tag = text("GROW  -  CURE  -  ROLL  -  AGE  -  POP", 2, "8a8470")
     bg.alpha_composite(tag, ((W - tag.width) // 2, 16 + title.height + 10))

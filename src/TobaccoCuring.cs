@@ -1,4 +1,4 @@
-namespace TobaccoExpansion
+namespace NicotineHustle
 {
     /// <summary>
     /// A tobacco leaf goes green -> cured -> fermented. The leaf keeps its item id the whole
