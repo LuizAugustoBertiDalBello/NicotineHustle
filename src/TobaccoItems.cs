@@ -1,5 +1,3 @@
-using System;
-
 namespace NicotineHustle
 {
     /// <summary>
@@ -48,49 +46,24 @@ namespace NicotineHustle
 
         public static void Register(ModItemDirectory directory)
         {
-            Add(directory, TobaccoIds.Seed, CreateSeed);
-            Add(directory, TobaccoIds.Leaf, CreateLeaf);
-            Add(directory, TobaccoIds.Papers, CreatePapers);
-            Add(directory, TobaccoIds.Cigarettes, CreateCigarettes);
-            Add(directory, TobaccoIds.CounterfeitBox, CreateCounterfeitBox);
-            Add(directory, TobaccoIds.BoxPrinterChip, CreateBoxPrinterChip);
-            Add(directory, TobaccoIds.CubanCigarettes, CreateCubanCigarettes);
-            Add(directory, TobaccoIds.CornSeed, CreateCornSeed);
-            Add(directory, TobaccoIds.CornHusks, CreateCornHusks);
-            Add(directory, TobaccoIds.HuskCigarettes, CreateHuskCigarettes);
-            Add(directory, TobaccoIds.Cigar, CreateCigar);
-            Add(directory, TobaccoIds.CubanCigar, CreateCubanCigar);
-            Add(directory, TobaccoIds.CigarMold, CreateCigarMold);
-            Add(directory, TobaccoIds.CornEar, CreateCornEar);
-            Add(directory, TobaccoIds.Popcorn, CreatePopcorn);
-            Add(directory, TobaccoIds.CornKernels, CreateCornKernels);
-            Add(directory, TobaccoIds.KernelBottle, CreateKernelBottle);
-            Add(directory, TobaccoIds.PopcornBottle, CreatePopcornBottle);
-        }
-
-        private static void Add(ModItemDirectory directory, string id, Func<GameItem> factory)
-        {
-            directory.Add(id, () => WithLegacySpriteFix(factory()));
-        }
-
-        /// <summary>
-        /// Saves made before 1.6.0, when the mod was called Tobacco Expansion, store each item's
-        /// sprite under the old mod ID, and loading a save puts the stored sprite back after the
-        /// factory runs. Once the save has loaded, point those items at this mod's sprites again.
-        /// Added after the factory so nothing inside it can replace the handler.
-        /// </summary>
-        private static GameItem WithLegacySpriteFix(GameItem item)
-        {
-            item.onLoaded = (Action<GameItem>)Delegate.Combine(item.onLoaded, (Action<GameItem>)FixLegacySprite);
-            return item;
-        }
-
-        private static void FixLegacySprite(GameItem item)
-        {
-            if (item.useSpriteFromMod && item.spriteAtlasPath == TobaccoMod.LegacyModId && TobaccoMod.ModId != TobaccoMod.LegacyModId)
-            {
-                item.SetSprite(TobaccoMod.ModId, item.spritePath);
-            }
+            directory.Add(TobaccoIds.Seed, CreateSeed);
+            directory.Add(TobaccoIds.Leaf, CreateLeaf);
+            directory.Add(TobaccoIds.Papers, CreatePapers);
+            directory.Add(TobaccoIds.Cigarettes, CreateCigarettes);
+            directory.Add(TobaccoIds.CounterfeitBox, CreateCounterfeitBox);
+            directory.Add(TobaccoIds.BoxPrinterChip, CreateBoxPrinterChip);
+            directory.Add(TobaccoIds.CubanCigarettes, CreateCubanCigarettes);
+            directory.Add(TobaccoIds.CornSeed, CreateCornSeed);
+            directory.Add(TobaccoIds.CornHusks, CreateCornHusks);
+            directory.Add(TobaccoIds.HuskCigarettes, CreateHuskCigarettes);
+            directory.Add(TobaccoIds.Cigar, CreateCigar);
+            directory.Add(TobaccoIds.CubanCigar, CreateCubanCigar);
+            directory.Add(TobaccoIds.CigarMold, CreateCigarMold);
+            directory.Add(TobaccoIds.CornEar, CreateCornEar);
+            directory.Add(TobaccoIds.Popcorn, CreatePopcorn);
+            directory.Add(TobaccoIds.CornKernels, CreateCornKernels);
+            directory.Add(TobaccoIds.KernelBottle, CreateKernelBottle);
+            directory.Add(TobaccoIds.PopcornBottle, CreatePopcornBottle);
         }
 
         private static GameItem NewItem(string id, string sprite)

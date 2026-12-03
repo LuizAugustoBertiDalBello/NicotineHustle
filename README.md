@@ -146,6 +146,7 @@ src/Patches/AgeWellPatch.cs   hooks the AgeWell up to the mod
 src/Patches/HydroponicPlantSpritePatch.cs   shows tobacco and corn growing in the Hydroponic System
 src/Patches/SellerStockPatch.cs   hooks the game's sellers up to TobaccoSellers
 src/Patches/HeatingPlatePatch.cs  hooks the Heating Plate up to TobaccoPopcorn
+src/Patches/LegacySavePatch.cs    points items from saves made before the rename at the new mod ID
 Textures/Items/*.png          sprites (16 px grid)
 Localization/en.csv, es.csv   text
 art/make_sprites.py           draws the sprites and both previews
@@ -170,7 +171,7 @@ What the official mod system offers (read from the 0.46D `Assembly-CSharp.dll`):
 - **Counterfeiting**: 3D Printer chips are just data (`PRINTER_CHIP_TAG`, required material and target item), so the mod's chip runs on the game's printer without a patch. Packing calls `PreBuiltItemHelper.CounterfeitCigarette()`, the game's function that creates the already-identified counterfeit Hemingway (name with "(Counterfeit)", value 50, visual flaws).
 - **Sellers**: each seller is created by a game function (`StoreClientListSpec.CreateRetiredFarmer` and so on) and puts its stock on the counter in the final action of its greeting dialogue (`PlayerStore.AddDirectSellingItemToTable`). A postfix on each function wraps that final action to add the mod's items, before or after the game's stock.
 - **No capabilities**: the game's scanner only asks permission for files, network, reflection and the like. Harmony patches on game code don't need any.
-- **Mod ID**: `nicotine_hustle` is final: players' activation and approval are keyed by it. Up to 1.5.1 the ID was `tobacco_expansion`. Saves store items by their `tbx_` ids, which never changed, but each item also remembers which mod its sprite comes from; when a save from before 1.6.0 loads, the mod points those items at the new ID (`TobaccoItems.FixLegacySprite`).
+- **Mod ID**: `nicotine_hustle` is final: players' activation and approval are keyed by it. Up to 1.5.1 the ID was `tobacco_expansion`. Saves store items by their `tbx_` ids, which never changed, but each saved item also names the mod its sprite and its "source mod" tooltip line come from. A patch on `SaveManager.DecodeNodes` (`src/Patches/LegacySavePatch.cs`) points the mod's items at the new ID while a save from before 1.6.0 loads. The sprite has to be fixed in the save data before the items are rebuilt: once the game has drawn an item with the "?" sprite, it doesn't redraw it by itself.
 
 ## Ideas for next versions
 - Cedar cigar boxes to sell cigars in bulk, with aging happening inside.
