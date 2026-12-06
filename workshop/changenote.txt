@@ -1,1 +1,1 @@
-Version {version}: Russian translation. Choose Russian in the game's language menu to see the mod's items and tooltips in Russian.
+Page update: how to uninstall without losing items, and what the mod changes in the game (sellers, AgeWell, Heating Plate). The mod files are the same as 1.6.1.

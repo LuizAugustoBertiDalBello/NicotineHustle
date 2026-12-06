@@ -43,10 +43,23 @@ Drag a leaf onto the papers, husks or mold, or select them and click the leaf.
 [list]
 [*]Cigarettes and cigars are substances, so the customers who buy cigarette packs buy them too. Cigars also interest luxury buyers.
 [*]You can smoke them with the Nicotine Addiction perk, like the game's own packs.
-[*]Works with existing saves. Made for game version 0.46D.
-[*]Asks for no special permissions (no capabilities).
+[*]Made for game version 0.46D. Asks for no special permissions (no capabilities).
 [*]Text in English, Spanish and Russian.
-[*]If you turn the mod off, don't save in that session: the game replaces the mod's items with placeholders.
+[/list]
+
+[h2]What it changes in the game[/h2]
+[list]
+[*]Adds new items and two crops. Nothing from the base game is removed.
+[*]Economy: five of the game's sellers (Retired Farmer, Hydroponic Farmer, event farmers, Shady Farmer, Retired Gunsmith) also bring the mod's goods.
+[*]Extends the AgeWell (tobacco and cigars on its shelf) and the Heating Plate (popcorn), and draws the new crops in the Hydroponic System.
+[*]Mods that replace those machines or those sellers' stock may not combine with it. Played alongside Pen QoL Tweaks, Visible Item Durability, Storage Bay Appearance, Vanilla Machine Animations, Client Demand Highlight and others without problems.
+[/list]
+
+[h2]Saves and uninstalling[/h2]
+[list]
+[*]Works with existing saves. The mod's items are stored in your save like any other item.
+[*][b]Before removing the mod for good[/b], sell or use up its items (seeds, leaves, papers, cigarettes, cigars, corn, the Cigar Mold, the printer chip). A save loaded without the mod gets placeholders instead, and saving then deletes them.
+[*]If you turn the mod off only for a moment, don't save in that session.
 [/list]
 
 Source code: [url={github}]GitHub[/url]

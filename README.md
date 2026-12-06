@@ -81,7 +81,9 @@ Up to 1.3.0 the items came from Wild Network contacts; those were removed in 1.4
 - **Steam Workshop:** [subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3848788388), then in the game open **Mods** → select *Nicotine Hustle* under INACTIVE → **Activate** → restart the game.
 - **By hand:** download `NicotineHustle-<version>.zip` from [Releases](https://github.com/LuizAugustoBertiDalBello/NicotineHustle/releases) and extract it into `<game>\Mods` (you get `Mods\NicotineHustle`), then activate it the same way.
 
-If you turn the mod off, don't save in that session: the game replaces the mod's items with placeholders.
+**Uninstalling:** before removing the mod for good, sell or use up its items. A save loaded without the mod gets placeholders instead, and saving then deletes them. If you turn the mod off only for a moment, don't save in that session.
+
+**What it changes:** adds items and two crops (nothing is removed); five sellers also bring the mod's goods; it extends the AgeWell and the Heating Plate and draws the new crops in the Hydroponic System (Harmony patches, no capabilities). Mods that replace those machines or those sellers' stock may not combine with it.
 
 ## Quick test
 1. Create an empty `dev.txt` next to `Probably Stolen.exe`. It turns on the game's own dev tools (F9 = panel, F8 = console).
