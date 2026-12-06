@@ -1,2 +1,2 @@
-Version {version}: the mod is now called Nicotine Hustle (another mod already uses the name Tobacco Expansion).
+Version {version}: the mod is now called Nicotine Hustle (another mod already uses the name Tobacco Expansion), and it has a Russian translation.
 After this update, open Mods in the game and activate Nicotine Hustle again before loading a save. Your saves keep working.

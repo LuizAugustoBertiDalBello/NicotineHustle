@@ -45,11 +45,13 @@ Drag a leaf onto the papers, husks or mold, or select them and click the leaf.
 [*]You can smoke them with the Nicotine Addiction perk, like the game's own packs.
 [*]Works with existing saves. Made for game version 0.46D.
 [*]Asks for no special permissions (no capabilities).
-[*]Text in English and Spanish.
+[*]Text in English, Spanish and Russian.
 [*]If you turn the mod off, don't save in that session: the game replaces the mod's items with placeholders.
 [/list]
 
 Source code: [url={github}]GitHub[/url]
 
 [hr][/hr]
+[b]Русский:[/b] Выращивайте табак и кукурузу, сушите и ферментируйте листья, крутите самокрутки, кубинские сигареты и сигары, которые дорожают со временем. Кукуруза кормит животных и превращается в попкорн.
+
 [b]Español:[/b] Cultiva tabaco y maíz, cura y fermenta las hojas, y fabrica cigarrillos, cigarrillos cubanos, cigarros de chala y puros que ganan valor con el tiempo. El maíz alimenta a los animales y se convierte en palomitas.

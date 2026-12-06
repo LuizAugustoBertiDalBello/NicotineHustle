@@ -148,7 +148,7 @@ src/Patches/SellerStockPatch.cs   hooks the game's sellers up to TobaccoSellers
 src/Patches/HeatingPlatePatch.cs  hooks the Heating Plate up to TobaccoPopcorn
 src/Patches/LegacySavePatch.cs    points items from saves made before the rename at the new mod ID
 Textures/Items/*.png          sprites (16 px grid)
-Localization/en.csv, es.csv   text
+Localization/*.csv            text: English, Spanish, Russian
 art/make_sprites.py           draws the sprites and both previews
 workshop/                     Workshop page (description, change note, preview, uploader settings)
 tools/WorkshopUploader/       the Steam Workshop uploader
