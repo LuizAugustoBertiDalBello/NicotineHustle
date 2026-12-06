@@ -122,7 +122,7 @@ namespace NicotineHustleWorkshopUploader
             else
             {
                 Console.WriteLine("Workshop     update of item " + existingId +
-                    (cfg.UpdatePage ? " (files, preview, title, description and tags)" : " (files, preview and change note)"));
+                    (cfg.UpdatePage ? " (files, preview, title and description" + (cfg.Tags.Count > 0 ? ", tags" : "") + ")" : " (files, preview and change note)"));
             }
             Console.WriteLine("Change note  " + FirstLine(changeNote));
             Console.WriteLine();
@@ -174,7 +174,9 @@ namespace NicotineHustleWorkshopUploader
             {
                 Require(Steam.SetItemTitle(handle, title), "title");
                 Require(Steam.SetItemDescription(handle, description), "description");
-                if (cfg.Tags.Count > 0 || cfg.UpdatePage) Require(Steam.SetItemTags(handle, cfg.Tags), "tags");
+                // Tags are only sent when workshop.cfg lists some: sending an empty list (to clear them)
+                // made Steam answer EResult 2 on an update.
+                if (cfg.Tags.Count > 0) Require(Steam.SetItemTags(handle, cfg.Tags), "tags");
             }
             if (firstUpload) Require(Steam.SetItemVisibility(handle, cfg.Visibility), "visibility");
             Require(Steam.SetItemContent(handle, content), "mod folder");
