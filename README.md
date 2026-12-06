@@ -118,8 +118,8 @@ The game has no uploader, and its mod scanner refuses mods that publish to the W
 2. Make a folder next to the game's `Mods` folder (for example `<game>\Nicotine Hustle Workshop`) with:
    - `NicotineHustleWorkshopUploader.exe` and its `.exe.config`
    - `steam_api64.dll`, copied from `<game>\Probably Stolen_Data\Plugins\x86_64`
-   - everything in `workshop/`: `workshop.cfg`, `description.txt`, `changenote.txt`, `preview.png`, `READ ME.txt`
-3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\NicotineHustle`. Later runs upload updates to the same item. See `workshop/READ ME.txt`.
+   - everything in `workshop/`: `workshop.cfg`, `description.txt`, `description_ru.txt`, `changenote.txt`, `preview.png`, `READ ME.txt`
+3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\NicotineHustle`. Later runs upload updates to the same item. Translated Workshop pages come from `title.<language>` and `description_file.<language>` in `workshop.cfg` (Steam API language codes, such as `russian`); each one is sent as its own small update. See `workshop/READ ME.txt`.
 
 ## Project layout
 

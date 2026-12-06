@@ -52,6 +52,4 @@ Drag a leaf onto the papers, husks or mold, or select them and click the leaf.
 Source code: [url={github}]GitHub[/url]
 
 [hr][/hr]
-[b]Русский:[/b] Выращивайте табак и кукурузу, сушите и ферментируйте листья, крутите самокрутки, кубинские сигареты и сигары, которые дорожают со временем. Кукуруза кормит животных и превращается в попкорн.
-
 [b]Español:[/b] Cultiva tabaco y maíz, cura y fermenta las hojas, y fabrica cigarrillos, cigarrillos cubanos, cigarros de chala y puros que ganan valor con el tiempo. El maíz alimenta a los animales y se convierte en palomitas.

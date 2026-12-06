@@ -144,6 +144,12 @@ namespace NicotineHustleWorkshopUploader
             using (var s = new Utf8(description)) return SteamAPI_ISteamUGC_SetItemDescription(ugc, handle, s.Ptr);
         }
 
+        /// <summary>The language of the title and description set in this update (Steam API code, e.g. "russian").</summary>
+        public static bool SetItemUpdateLanguage(ulong handle, string language)
+        {
+            using (var s = new Utf8(language)) return SteamAPI_ISteamUGC_SetItemUpdateLanguage(ugc, handle, s.Ptr);
+        }
+
         public static bool SetItemVisibility(ulong handle, int visibility)
         {
             return SteamAPI_ISteamUGC_SetItemVisibility(ugc, handle, visibility);
@@ -398,6 +404,10 @@ namespace NicotineHustleWorkshopUploader
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
         [return: MarshalAs(UnmanagedType.I1)]
         private static extern bool SteamAPI_ISteamUGC_SetItemDescription(IntPtr self, ulong handle, IntPtr pchDescription);
+
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.I1)]
+        private static extern bool SteamAPI_ISteamUGC_SetItemUpdateLanguage(IntPtr self, ulong handle, IntPtr pchLanguage);
 
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
         [return: MarshalAs(UnmanagedType.I1)]

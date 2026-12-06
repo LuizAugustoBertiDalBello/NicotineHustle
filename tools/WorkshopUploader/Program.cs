@@ -8,6 +8,9 @@
 // Later runs: uploads the mod folder again as an update of the same item.
 // Settings:   workshop.cfg next to this program.
 //
+// Translated pages: "title.<language>" and "description_file.<language>" in workshop.cfg (Steam
+// API language codes such as russian). Steam shows them to people using Steam in that language.
+//
 // Command line: --yes (skip the confirmation), --no-pause (don't wait for a key at the end).
 
 using System;
@@ -100,6 +103,16 @@ namespace NicotineHustleWorkshopUploader
             string changeNote = ReadText(dir, cfg.ChangeNoteFile, "change note").Replace("{version}", mod.Version);
             if (Encoding.UTF8.GetByteCount(changeNote) > MaxTextBytes) return Fail("The change note is too long (8000 bytes at most).");
 
+            var pages = new List<LocalizedPage>();
+            foreach (KeyValuePair<string, string> entry in cfg.DescriptionFiles)
+            {
+                string pageTitle = cfg.Titles.TryGetValue(entry.Key, out string t) && !string.IsNullOrWhiteSpace(t) ? t : title;
+                string pageText = FillToken(ReadText(dir, entry.Value, entry.Key + " description"), "{github}", cfg.Github);
+                if (Encoding.UTF8.GetByteCount(pageTitle) > MaxTitleBytes) return Fail("The " + entry.Key + " title is too long (128 bytes at most).");
+                if (Encoding.UTF8.GetByteCount(pageText) > MaxTextBytes) return Fail("The " + entry.Key + " description is too long (8000 bytes at most).");
+                pages.Add(new LocalizedPage { Language = entry.Key, Title = pageTitle, Description = pageText });
+            }
+
             string idPath = Path.Combine(dir, IdName);
             string pendingPath = Path.Combine(dir, PendingName);
             ulong existingId = ReadId(idPath);
@@ -125,6 +138,8 @@ namespace NicotineHustleWorkshopUploader
                     (cfg.UpdatePage ? " (files, preview, title and description" + (cfg.Tags.Count > 0 ? ", tags" : "") + ")" : " (files, preview and change note)"));
             }
             Console.WriteLine("Change note  " + FirstLine(changeNote));
+            if (pages.Count > 0 && (firstUpload || cfg.UpdatePage))
+                Console.WriteLine("Also         page in " + string.Join(", ", pages.Select(pg => pg.Language).ToArray()) + " (title and description)");
             Console.WriteLine();
 
             if (!skipConfirm)
@@ -195,6 +210,24 @@ namespace NicotineHustleWorkshopUploader
             if (s.Result != Steam.ResultOK) return Fail("The upload failed. " + Steam.Describe(s.Result) + "\nRun the uploader again to retry; it reuses item " + id + ".");
             needsLegal |= s.NeedsLegalAgreement;
             if (File.Exists(pendingPath)) File.Delete(pendingPath);
+
+            // Each translated page is its own small update: language, title and description, no files.
+            if (firstUpload || cfg.UpdatePage)
+            {
+                foreach (LocalizedPage page in pages)
+                {
+                    Step("Sending the " + page.Language + " page...");
+                    ulong pageHandle = Steam.StartItemUpdate(AppId, id);
+                    if (pageHandle == Steam.InvalidUpdateHandle) return Fail("The files were uploaded, but Steam could not start the " + page.Language + " page.");
+                    Require(Steam.SetItemUpdateLanguage(pageHandle, page.Language), page.Language + " language");
+                    Require(Steam.SetItemTitle(pageHandle, page.Title), page.Language + " title");
+                    Require(Steam.SetItemDescription(pageHandle, page.Description), page.Language + " description");
+                    SubmitResult pr = Steam.SubmitItemUpdate(pageHandle, "", null);
+                    if (pr.Result != Steam.ResultOK)
+                        return Fail("The files and the English page were uploaded, but Steam refused the " + page.Language + " page. " + Steam.Describe(pr.Result));
+                    Console.WriteLine("  " + page.Language + " page sent.");
+                }
+            }
 
             // ---- done ----
             string url = "https://steamcommunity.com/sharedfiles/filedetails/?id=" + id;
@@ -316,6 +349,8 @@ namespace NicotineHustleWorkshopUploader
     {
         public string Content, Title, DescriptionFile, Preview, ChangeNoteFile, Github;
         public List<string> Tags = new List<string>();
+        public Dictionary<string, string> Titles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, string> DescriptionFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public int Visibility = Steam.VisibilityPrivate;
         public string VisibilityName = "private";
         public bool UpdatePage;
@@ -347,6 +382,14 @@ namespace NicotineHustleWorkshopUploader
             if (string.IsNullOrWhiteSpace(cfg.Content)) throw new SteamException("'content' is missing in " + Path.GetFileName(path) + ".");
             if (string.IsNullOrWhiteSpace(cfg.Preview)) throw new SteamException("'preview' is missing in " + Path.GetFileName(path) + ".");
 
+            foreach (KeyValuePair<string, string> kv in values)
+            {
+                if (kv.Key.StartsWith("title.", StringComparison.OrdinalIgnoreCase))
+                    cfg.Titles[kv.Key.Substring(6).Trim().ToLowerInvariant()] = kv.Value;
+                else if (kv.Key.StartsWith("description_file.", StringComparison.OrdinalIgnoreCase) && kv.Value.Length > 0)
+                    cfg.DescriptionFiles[kv.Key.Substring(17).Trim().ToLowerInvariant()] = kv.Value;
+            }
+
             string tags = Get("tags");
             if (!string.IsNullOrWhiteSpace(tags))
                 cfg.Tags = tags.Split(new[] { ',' }).Select(t => t.Trim()).Where(t => t.Length > 0).ToList();
@@ -366,6 +409,11 @@ namespace NicotineHustleWorkshopUploader
 
         private static bool IsYes(string v) =>
             v != null && (v.Equals("yes", StringComparison.OrdinalIgnoreCase) || v.Equals("true", StringComparison.OrdinalIgnoreCase) || v == "1");
+    }
+
+    internal sealed class LocalizedPage
+    {
+        public string Language, Title, Description;
     }
 
     /// <summary>ID, name and version from the mod's manifest.xml.</summary>

@@ -28,6 +28,8 @@ steam_api64.dll               Steam's library, copied from the game (Probably St
 steam_appid.txt               the game's Steam app id (4348910), so Steam knows which Workshop to use
 workshop.cfg                  settings: which folder to upload, title, visibility...
 description.txt               the Workshop page text (Steam BBCode)
+description_ru.txt            the Russian page, shown to people using Steam in Russian
+                              (title.russian and description_file.russian in workshop.cfg)
 changenote.txt                the change note for the next upload
 preview.png                   the Workshop picture (1280x720, must stay under 1 MB)
 
