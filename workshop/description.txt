@@ -1,7 +1,7 @@
 [h1]Nicotine Hustle[/h1]
 [i]Formerly called Tobacco Expansion.[/i]
 
-Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and roll cigarettes, Cuban cigarettes, corn husk cigarettes and cigars that gain value as they age. Corn also feeds your animals and pops into popcorn on a Heating Plate.
+Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, and roll cigarettes, Cuban cigarettes, corn husk cigarettes and cigars that gain value as they age. Extract nicotine in your lab for disposable pods and a luxury refillable pod. Corn also feeds your animals and pops into popcorn on a Heating Plate.
 
 Everything comes from the game's own sellers. Nothing is bought over the phone.
 
@@ -9,7 +9,7 @@ Everything comes from the game's own sellers. Nothing is bought over the phone.
 [list]
 [*][b]Tobacco Seeds[/b] grow in the Hydroponic System in about 4 nights and give about 8 leaves.
 [*][b]Green leaves cure[/b] on their own after 2 nights in your shop.
-[*]Cured leaves [b]ferment[/b] into dark tobacco in the [b]AgeWell[/b]: 3 aging days with the machine powered, the same rule as wine.
+[*]Cured leaves [b]ferment[/b] into dark tobacco in the [b]AgeWell[/b]: 3 aging days with the machine powered, the same rule as wine (Quality modules speed it up). Or in a [b]Humidor[/b] (new in 1.7): no power needed, 5 nights, room for 12 leaves or 8 cigars.
 [/list]
 
 [h2]Cigarettes and cigars[/h2]
@@ -17,7 +17,7 @@ Everything comes from the game's own sellers. Nothing is bought over the phone.
 [*][b]Rolling Papers[/b] (8 uses) + a cured leaf = [b]Hand-Rolled Cigarettes[/b]. A fermented leaf makes [b]Cuban Cigarettes[/b] instead.
 [*][b]Dried Corn Husks[/b] (4 uses) + a leaf = [b]Corn Husk Cigarettes[/b].
 [*]The [b]Cigar Mold[/b] opens like a wine bottle: put in 3 cured leaves and press [i]Roll Cigar[/i]. Three fermented leaves make a [b]Cuban Cigar[/b].
-[*]Cigars age like wine and gain value every day, faster inside a powered AgeWell.
+[*]Cigars age like wine and gain value every day, faster inside a powered AgeWell or a Humidor.
 [*]Drag hand-rolled or Cuban cigarettes onto a [b]Printed Hemingway Box[/b] to get the game's counterfeit [i]Pack of Hemingway Cigarettes[/i]. A 3D Printer chip prints 4 boxes per filament.
 [/list]
 Drag a leaf onto the papers, husks or mold, or select them and click the leaf.
@@ -29,40 +29,58 @@ Drag a leaf onto the papers, husks or mold, or select them and click the leaf.
 [*][i]Activate[/i] an ear to shell it, drag the kernels onto an empty bottle, put the bottle in a [b]Heating Plate[/b] and turn it on: it fills with popcorn. [i]Activate[/i] the bottle to pour a box of popcorn and get the bottle back.
 [/list]
 
+[h2]Nicotine pods (new in 1.7)[/h2]
+Extract nicotine from your own tobacco with the game's chemistry machines, the way coffee becomes caffeine:
+[olist]
+[*][b]Blender:[/b] cured or fermented leaves become Tobacco Mush.
+[*][b]Heating Plate:[/b] heat the mush with alcohol at 50–78 °C and it turns into Nicotine. Hot water works too, with a small yield.
+[*]Filter out the plant matter and dry it in the [b]Evaporator[/b].
+[*][b]Chem Finisher:[/b] two new recipes, the Disposable Nicotine Pod and the Nicotine Refill. The purity grade sets the price.
+[/olist]
+[list]
+[*][b]Disposable Nicotine Pod:[/b] 3 uses, then it's gone.
+[*][b]Luxury Pod Device:[/b] refillable, and luxury buyers want it. Print it on the 3D Printer with its chip (3 filaments + 2 Electronic Parts, 4 nights), then fill it with a [b]Nicotine Refill[/b] for 6 uses. Every use wears it a little; Electronic Parts (Common) repair it, and a Screwdriver takes it apart for parts.
+[*]Scavengers find used pods, refills and worn devices at the Dumping Grounds and bring them to your shop, in every state.
+[/list]
+
 [h2]Where to buy[/h2]
 [table]
 [tr][th]Seller[/th][th]What they bring[/th][/tr]
-[tr][td]Retired Farmer[/td][td]Tobacco seeds, corn seeds and rolling papers, every visit[/td][/tr]
-[tr][td]Hydroponic Farmer[/td][td]Seeds, papers, husks, green leaves, ears of corn, sometimes a Cigar Mold[/td][/tr]
+[tr][td]Retired Farmer[/td][td]Tobacco seeds, corn seeds and rolling papers, every visit; sometimes a Humidor[/td][/tr]
+[tr][td]Hydroponic Farmer[/td][td]Seeds, papers, husks, green leaves, ears of corn, sometimes a Cigar Mold or a Humidor[/td][/tr]
 [tr][td]Farmers from events[/td][td]Green leaves, husks, ears of corn, tobacco seeds[/td][/tr]
 [tr][td]Shady Farmer[/td][td]Fermented and cured leaves, sometimes a Cigar Mold[/td][/tr]
 [tr][td]Retired Gunsmith[/td][td]The 3D Printer chip for Hemingway boxes[/td][/tr]
+[tr][td]Lower Level Chemist[/td][td]Disposable pods, refills, the pod device chip, sometimes a device[/td][/tr]
+[tr][td]Upper Level Pharmacist[/td][td]A new, full Luxury Pod Device and premium refills (stolen, like all his goods)[/td][/tr]
+[tr][td]Retired Chemist[/td][td]Pods, a refill and the chip, when his counter has room left[/td][/tr]
+[tr][td]Scavengers[/td][td]Used pods, refills and devices in random states[/td][/tr]
 [/table]
 
 [h2]Good to know[/h2]
 [list]
-[*]Cigarettes and cigars are substances, so the customers who buy cigarette packs buy them too. Cigars also interest luxury buyers.
-[*]You can smoke them with the Nicotine Addiction perk, like the game's own packs.
+[*]Cigarettes, cigars and pods are substances, so the customers who buy cigarette packs buy them too. Cigars and the pod device also interest luxury buyers.
+[*]You can smoke or vape them with the Nicotine Addiction perk, like the game's own packs.
 [*]Made for game version 0.46D. Asks for no special permissions (no capabilities).
 [*]Text in English, Spanish and Russian.
 [/list]
 
 [h2]What it changes in the game[/h2]
 [list]
-[*]Adds new items and two crops. Nothing from the base game is removed.
-[*]Economy: five of the game's sellers (Retired Farmer, Hydroponic Farmer, event farmers, Shady Farmer, Retired Gunsmith) also bring the mod's goods.
-[*]Extends the AgeWell (tobacco and cigars on its shelf) and the Heating Plate (popcorn), and draws the new crops in the Hydroponic System.
-[*]Mods that replace those machines or those sellers' stock may not combine with it. Played alongside Pen QoL Tweaks, Visible Item Durability, Storage Bay Appearance, Vanilla Machine Animations, Client Demand Highlight and others without problems.
+[*]Adds new items, two crops, two liquids, two Chem Finisher recipes and a share of the Dumping Grounds loot. Nothing from the base game is removed.
+[*]Economy: a dozen of the game's sellers (farmers, chemists, the Upper Level Pharmacist, scavengers, the Retired Gunsmith) also bring the mod's goods.
+[*]Extends the AgeWell (tobacco and cigars on its shelf), the Heating Plate (popcorn) and the chemistry heat reactions (nicotine), and draws the new crops in the Hydroponic System.
+[*]Works with More Device Upgrades: its upgraded AgeWell takes tobacco again. Other mods that replace those machines, the chemistry heat reactions or those sellers' stock may not combine with it; the Humidor ages tobacco without the AgeWell. Played alongside Pen QoL Tweaks, Visible Item Durability, Storage Bay Appearance, Vanilla Machine Animations, Client Demand Highlight and others without problems.
 [/list]
 
 [h2]Saves and uninstalling[/h2]
 [list]
 [*]Works with existing saves. The mod's items are stored in your save like any other item.
-[*][b]Before removing the mod for good[/b], sell or use up its items (seeds, leaves, papers, cigarettes, cigars, corn, the Cigar Mold, the printer chip). A save loaded without the mod gets placeholders instead, and saving then deletes them.
+[*][b]Before removing the mod for good[/b], sell or use up its items (seeds, leaves, papers, cigarettes, cigars, corn, pods, the Cigar Mold, the printer chips). A save loaded without the mod gets placeholders instead, and saving then deletes them. Nicotine and tobacco mush left in containers disappear.
 [*]If you turn the mod off only for a moment, don't save in that session.
 [/list]
 
 Source code: [url={github}]GitHub[/url]
 
 [hr][/hr]
-[b]Español:[/b] Cultiva tabaco y maíz, cura y fermenta las hojas, y fabrica cigarrillos, cigarrillos cubanos, cigarros de chala y puros que ganan valor con el tiempo. El maíz alimenta a los animales y se convierte en palomitas.
+[b]Español:[/b] Cultiva tabaco y maíz, cura y fermenta las hojas, y fabrica cigarrillos, cigarrillos cubanos, cigarros de chala y puros que ganan valor con el tiempo. Extrae nicotina con las máquinas de química del juego para hacer pods desechables y recargas para un pod de lujo recargable. El maíz alimenta a los animales y se convierte en palomitas.

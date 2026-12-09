@@ -1,1 +1,8 @@
-Page update: how to uninstall without losing items, and what the mod changes in the game (sellers, AgeWell, Heating Plate). The mod files are the same as 1.6.1.
+{version}: nicotine pods.
+- Extract nicotine from your tobacco with the game's chemistry: Blender, then a Heating Plate with alcohol at 50-78 °C, then filter and Evaporator, then two new Chem Finisher recipes.
+- New items: Disposable Nicotine Pod (3 uses), Nicotine Refill, and the Luxury Pod Device: refillable, a luxury item, printed on the 3D Printer with its new chip, worn a little by every use, repaired with Electronic Parts (Common) and taken apart with a Screwdriver.
+- Sold by the Lower Level Chemist, the Upper Level Pharmacist (stolen, like his other goods) and the Retired Chemist when his counter has room. Scavengers find used pods in every state at the Dumping Grounds and bring them to your shop.
+- Cured and fermented leaves now mention the Blender in their tooltip.
+- New Humidor: a box that ages tobacco with no power, apart from the AgeWell. Cured leaves ferment in 5 nights, cigars gain an extra day of age each night; 12 leaves or 8 cigars. Sold by the Retired Farmer and the Hydroponic Farmer. Thanks to the player who suggested it in the comments!
+- Works with More Device Upgrades: its upgraded AgeWell takes tobacco again.
+- Leaves and cigars on an AgeWell show how many days a night it gives (+1 per 125% Quality, like wine).

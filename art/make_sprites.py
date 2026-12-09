@@ -969,6 +969,175 @@ def network_icon_cigar():
 
 
 # --------------------------------------------------------------- preview --
+# ------------------------------------------------------------ 1.7.0 art --
+# the luxury device's black lacquer; nicotine is amber (WIN*)
+LX0, LX1, LX2 = (hexc(c) for c in ("3b3845", "56525f", "7f7a8c"))
+GLASS0, GLASS1 = hexc("303a41"), hexc("4d5a63")
+WIN0, WIN1, WIN2 = (hexc(c) for c in ("8a5a24", "d98f2b", "f5cf7a"))
+
+
+def nicotine_pod():
+    """Disposable pod (16x32): a slim teal vape bar with a window on its amber liquid."""
+    rows = [
+        "................",
+        "................",
+        "......MMMM......",
+        ".....MmMMMM.....",
+        ".....MmMMMM.....",
+        ".....MmMMMM.....",
+        "....KKKKKKKK....",
+        "....DHBBBBBD....",
+        "....DHBBBBBD....",
+        "....DHWWWWWD....",
+        "....DHWLAaWD....",
+        "....DHWAAaWD....",
+        "....DHWAAaWD....",
+        "....DHWAAaWD....",
+        "....DHWAAaWD....",
+        "....DHWAAaWD....",
+        "....DHWAAaWD....",
+        "....DHWaaaWD....",
+        "....DHWWWWWD....",
+        "....DHBBBBBD....",
+        "....DHBBBBBD....",
+        "....DSSSSSSD....",
+        "....DSRSSSSD....",
+        "....DHBBBBBD....",
+        "....DHBBBBBD....",
+        "....DHBBTTBD....",
+        "....DHBBBBBD....",
+        "....KKKKKKKK....",
+        ".....KKKKKK.....",
+        "................",
+        "................",
+        "................",
+    ]
+    pal = {"M": Y0, "m": Y1, "K": Y0, "D": T0, "B": T1, "H": T2, "W": PL0, "A": WIN1, "a": WIN0,
+           "L": WIN2, "S": C0, "R": R2, "T": hexc("bdeee8")}
+    img = from_grid(rows, pal)
+    outline_outside(img)
+    return img
+
+
+def nicotine_refill():
+    """Nicotine refill (16x16): a clear cartridge of amber liquid with a dark top and a label."""
+    rows = [
+        "................",
+        "................",
+        "......MMMM......",
+        "......MmMM......",
+        ".....KKKKKK.....",
+        ".....PLLLLP.....",
+        ".....PNAAaP.....",
+        ".....PAAAaP.....",
+        ".....PSSSSP.....",
+        ".....PSRSSP.....",
+        ".....PAAAaP.....",
+        ".....PAAAaP.....",
+        ".....PaaaaP.....",
+        ".....QQQQQQ.....",
+        "................",
+        "................",
+    ]
+    pal = {"M": Y0, "m": Y1, "K": PL0, "P": PL2, "L": PL3, "N": WIN2, "A": WIN1, "a": WIN0,
+           "S": C0, "R": R2, "Q": PL1}
+    img = from_grid(rows, pal)
+    outline_outside(img)
+    return img
+
+
+def pod_device(filled=True):
+    """Luxury Pod Device (32x16), lying down: black lacquer, gold trim, a gold-framed window
+    (amber when charged, dark glass when empty) and the mouthpiece on the right."""
+    img = new(32, 16)
+    fill_rect(img, 4, 4, 25, 11, LX0)                 # body
+    for (x, y) in ((4, 4), (25, 4), (4, 11), (25, 11)):
+        img.putpixel((x, y), EMPTY)                   # rounded corners
+    fill_rect(img, 5, 5, 24, 5, LX2)                  # gloss along the top
+    fill_rect(img, 5, 6, 24, 6, LX1)
+    fill_rect(img, 4, 5, 5, 10, GD1)                  # gold end cap
+    fill_rect(img, 4, 5, 4, 10, GD2)
+    fill_rect(img, 5, 10, 5, 10, GD0)
+    fill_rect(img, 19, 4, 20, 11, GD1)                # gold band
+    fill_rect(img, 19, 4, 19, 11, GD2)
+    img.putpixel((20, 11), GD0)
+    img.putpixel((19, 11), GD0)
+    fill_rect(img, 8, 5, 16, 10, GD1)                 # window frame
+    fill_rect(img, 8, 5, 16, 5, GD2)
+    fill_rect(img, 8, 10, 16, 10, GD0)
+    if filled:
+        # amber liquid behind glass: dark meniscus on top, a shine, a couple of bubbles
+        fill_rect(img, 9, 6, 15, 9, WIN1)
+        fill_rect(img, 9, 6, 15, 6, WIN0)
+        fill_rect(img, 9, 9, 15, 9, WIN0)
+        fill_rect(img, 10, 7, 10, 8, WIN2)
+        img.putpixel((13, 8), WIN2)
+        img.putpixel((14, 7), WIN2)
+    else:
+        fill_rect(img, 9, 6, 15, 9, GLASS0)
+        fill_rect(img, 9, 6, 10, 6, GLASS1)
+        img.putpixel((9, 7), GLASS1)
+    img.putpixel((23, 8), GD2)                        # button
+    img.putpixel((23, 9), GD0)
+    img.putpixel((6, 8), WIN2 if filled else LX1)     # LED: lit when charged
+    fill_rect(img, 26, 5, 28, 10, Y0)                 # mouthpiece
+    fill_rect(img, 26, 6, 28, 6, Y1)
+    fill_rect(img, 29, 6, 29, 9, Y0)
+    outline_outside(img)
+    return img
+
+
+MH0, MH1, MH2, MH3, MH4 = (hexc(c) for c in ("3a1d24", "5a2a2b", "7c3a32", "9f553d", "c27b55"))
+
+
+def humidor():
+    """Humidor (32x32): a lacquered mahogany box with a brass hygrometer on the lid and a brass clasp."""
+    img = new(32, 32)
+    x0, x1 = 3, 28
+    # lid, seen from above
+    fill_rect(img, x0, 6, x1, 12, MH3)
+    for y in range(7, 13):
+        for x in range(x0 + 1, x1):
+            if (x * 5 + y * 3) % 13 == 0 or (y == 10 and x % 7 == 3):
+                img.putpixel((x, y), MH2)
+    fill_rect(img, x0, 6, x1, 6, MH4)
+    for (x, y) in ((x0, 6), (x1, 6)):
+        img.putpixel((x, y), EMPTY)
+    # hygrometer: brass ring, cream dial, red needle
+    for (x, y) in ((14, 7), (15, 7), (16, 7), (13, 8), (17, 8), (13, 9), (17, 9), (13, 10), (17, 10), (14, 11), (15, 11), (16, 11)):
+        img.putpixel((x, y), GD1)
+    img.putpixel((14, 7), GD2)
+    img.putpixel((13, 8), GD2)
+    fill_rect(img, 14, 8, 16, 10, C0)
+    img.putpixel((15, 9), R2)
+    img.putpixel((16, 8), R2)
+    # front of the lid
+    fill_rect(img, x0, 13, x1, 15, MH2)
+    fill_rect(img, x0, 13, x1, 13, MH3)
+    fill_rect(img, x0, 15, x1, 15, MH1)
+    # the seam between lid and box
+    fill_rect(img, x0, 16, x1, 16, MH0)
+    # front of the box
+    fill_rect(img, x0, 17, x1, 25, MH2)
+    for y in range(17, 25):
+        for x in range(x0 + 1, x1):
+            if (x * 3 + y * 7) % 11 == 0:
+                img.putpixel((x, y), MH1)
+    fill_rect(img, x0, 25, x1, 25, MH1)
+    fill_rect(img, x1, 13, x1, 25, MH1)
+    # brass clasp over the seam
+    fill_rect(img, 14, 14, 17, 18, GD1)
+    fill_rect(img, 14, 14, 17, 14, GD2)
+    fill_rect(img, 14, 18, 17, 18, GD0)
+    img.putpixel((15, 16), GD0)
+    img.putpixel((16, 16), GD0)
+    # feet
+    fill_rect(img, x0 + 1, 26, x0 + 3, 26, MH0)
+    fill_rect(img, x1 - 3, 26, x1 - 1, 26, MH0)
+    outline_outside(img)
+    return img
+
+
 def upscale(img, k):
     return img.resize((img.width * k, img.height * k), Image.NEAREST)
 
@@ -1038,7 +1207,7 @@ def preview_wide(parts):
 
     title = text("NICOTINE HUSTLE", 3, "d5d2b8")
     bg.alpha_composite(title, ((W - title.width) // 2, 16))
-    tag = text("GROW  -  CURE  -  ROLL  -  AGE  -  POP", 2, "8a8470")
+    tag = text("GROW  -  CURE  -  ROLL  -  AGE  -  VAPE  -  POP", 2, "8a8470")
     bg.alpha_composite(tag, ((W - tag.width) // 2, 16 + title.height + 10))
 
     # middle: the two plants with the leaf going from green to fermented between them
@@ -1051,8 +1220,9 @@ def preview_wide(parts):
 
     # bottom: what you make
     cigars = stack([sprite("cigar", 3), sprite("cuban_cigar", 3)], 8)
+    pods = stack([sprite("pod_device", 3), sprite("refill", 3)], 8)
     row([sprite("cigs", 3), sprite("cuban_cigs", 3), sprite("husk_cigs", 3), cigars, sprite("box", 3),
-         sprite("popcorn_bottle", 2), sprite("popcorn", 3)], 238, 18, align="bottom")
+         sprite("pod", 3), pods, sprite("popcorn_bottle", 2), sprite("popcorn", 3)], 238, 8, align="bottom")
     return bg
 
 
@@ -1087,6 +1257,11 @@ def main():
         "kernels": corn_kernels(),
         "kernel_bottle": filled_bottle("kernels"),
         "popcorn_bottle": filled_bottle("popcorn"),
+        "pod": nicotine_pod(),
+        "refill": nicotine_refill(),
+        "pod_device": pod_device(True),
+        "pod_device_empty": pod_device(False),
+        "humidor": humidor(),
     }
     names = {
         "rack": "tbx_rack_leaf",
@@ -1117,6 +1292,11 @@ def main():
         "kernels": "tbx_corn_kernels",
         "kernel_bottle": "tbx_kernel_bottle",
         "popcorn_bottle": "tbx_popcorn_bottle",
+        "pod": "tbx_nicotine_pod",
+        "refill": "tbx_nicotine_refill",
+        "pod_device": "tbx_pod_device",
+        "pod_device_empty": "tbx_pod_device_empty",
+        "humidor": "tbx_humidor",
     }
     for key, img in parts.items():
         img.save(os.path.join(ITEMS, names[key] + ".png"))

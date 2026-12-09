@@ -47,9 +47,22 @@ namespace NicotineHustle
             ModHook.OnModItemDirectoryInit += TobaccoItems.Register;
             ModHook.OnModAssetsLoaded += TobaccoAssets.OnModAssetsLoaded;
             ModHook.OnCreateTooltipLate += TobaccoTooltips.OnCreateTooltipLate;
+            // 1.7.0: a Chem Finisher set to a pod recipe gets its choice back after loading
+            // (FinisherSavePatch keeps it out of the game's own tag in the save file).
+            ModHook.OnGameLoadedLate += TobaccoPods.RestoreRecipeSelections;
 
             // Goods are sold by the game's own sellers (TobaccoSellers, SellerStockPatch),
             // not on the Wild Network: nothing to register for that here.
+
+            // 1.7.0: pods in the dumping-ground loot.
+            try
+            {
+                TobaccoScavenging.Register();
+            }
+            catch (System.Exception e)
+            {
+                Warn("scavenged pods not added to the loot tables: " + e);
+            }
 
             try
             {
@@ -76,9 +89,25 @@ namespace NicotineHustle
             ModHook.OnModItemDirectoryInit -= TobaccoItems.Register;
             ModHook.OnModAssetsLoaded -= TobaccoAssets.OnModAssetsLoaded;
             ModHook.OnCreateTooltipLate -= TobaccoTooltips.OnCreateTooltipLate;
+            ModHook.OnGameLoadedLate -= TobaccoPods.RestoreRecipeSelections;
             PlantRegistry.Remove(TobaccoIds.Seed);
             PlantRegistry.Remove(TobaccoIds.CornSeed);
             ModHelper.RemoveDebugFunctions(ModId);
+            // 1.7.0: game data added at runtime. A Chem Finisher left on a pod recipe would
+            // look up a recipe that no longer exists, so it goes back to "no recipe" first.
+            // The two liquids stay: items still hold amounts of them, and an unknown liquid id
+            // makes the game's chemistry calls fail, while two extra known ones harm nothing.
+            try
+            {
+                TobaccoPods.HideRecipeSelections();
+                TobaccoPods.UnregisterRecipes();
+                TobaccoPods.UnregisterPrebuilt();
+                TobaccoScavenging.Unregister();
+            }
+            catch (System.Exception e)
+            {
+                Warn("cleanup of the pod data failed: " + e);
+            }
         }
 
         internal static string L(string key, params object[] args)

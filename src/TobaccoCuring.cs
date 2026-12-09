@@ -6,15 +6,23 @@ namespace NicotineHustle
     /// those, so a leaf stays at its stage after loading.
     ///
     ///  * Green leaves cure by themselves after 2 nights in the shop (1 night in an AgeWell).
-    ///  * Cured leaves only ferment inside a powered AgeWell: 3 aging days, and the AgeWell
-    ///    gives 1 aging day per night, more with Quality modules (TobaccoAgeWell).
+    ///  * Cured leaves ferment inside a powered AgeWell: 3 aging days, and the AgeWell
+    ///    gives 1 aging day per night, more with Quality modules (TobaccoAgeWell). Or (1.7.0)
+    ///    in a Humidor, with no power: 5 nights (TobaccoHumidor). Both count toward the same
+    ///    fermentation, so a leaf can start in one and finish in the other: an AgeWell day is
+    ///    worth 5 points, a humidor night 3, and 15 points ferment the leaf.
     ///    Fermented ("dark") tobacco rolls into Cuban cigarettes and Cuban cigars.
     /// </summary>
     internal static class TobaccoCuring
     {
         public const int NightsToCure = 2;
 
-        public const int FermentDays = 3;
+        public const int FermentDays = 3;            // AgeWell aging days
+        public const int HumidorFermentNights = 5;   // nights in a Humidor
+
+        private const int FermentPoints = 15;        // 3 AgeWell days = 5 humidor nights
+        private const int PointsPerAgeWellDay = FermentPoints / FermentDays;
+        private const int PointsPerHumidorNight = FermentPoints / HumidorFermentNights;
 
         public static bool IsLeaf(GameItem item)
         {
@@ -48,6 +56,28 @@ namespace NicotineHustle
             return GetInt(item, TobaccoIds.TagFermentDays);
         }
 
+        public static int GetHumidorNights(GameItem item)
+        {
+            return GetInt(item, TobaccoIds.TagHumidorNights);
+        }
+
+        private static int GetFermentPoints(GameItem item)
+        {
+            return GetFermentDays(item) * PointsPerAgeWellDay + GetHumidorNights(item) * PointsPerHumidorNight;
+        }
+
+        /// <summary>Fermentation so far, in AgeWell days (humidor nights included), for tooltips.</summary>
+        public static int GetFermentDaysDone(GameItem item)
+        {
+            return System.Math.Min(FermentDays, GetFermentPoints(item) / PointsPerAgeWellDay);
+        }
+
+        /// <summary>Fermentation so far, in humidor nights (AgeWell days included), for tooltips.</summary>
+        public static int GetHumidorNightsDone(GameItem item)
+        {
+            return System.Math.Min(HumidorFermentNights, GetFermentPoints(item) / PointsPerHumidorNight);
+        }
+
         /// <summary>Nightly callback of every leaf (TobaccoItems): natural curing.</summary>
         public static void OnNight(GameItem leaf)
         {
@@ -76,6 +106,7 @@ namespace NicotineHustle
             leaf.shortDescription = TobaccoMod.L("item_tobacco_leaf_cured_desc");
             leaf.unitValue = TobaccoItems.CuredLeafValue;
             leaf.SetSpriteAndShapeFromMod(TobaccoMod.ModId, TobaccoIds.SpriteLeafCured);
+            TobaccoExtraction.SetupLeaf(leaf);
             leaf.Validate();
         }
 
@@ -86,13 +117,25 @@ namespace NicotineHustle
             {
                 return;
             }
-            int total = GetFermentDays(leaf) + days;
-            if (total >= FermentDays)
+            SetInt(leaf, TobaccoIds.TagFermentDays, GetFermentDays(leaf) + days);
+            if (GetFermentPoints(leaf) >= FermentPoints)
             {
                 MakeFermented(leaf);
+            }
+        }
+
+        /// <summary>One night in a Humidor (TobaccoHumidor).</summary>
+        public static void AddHumidorNight(GameItem leaf)
+        {
+            if (!CanFerment(leaf))
+            {
                 return;
             }
-            SetInt(leaf, TobaccoIds.TagFermentDays, total);
+            SetInt(leaf, TobaccoIds.TagHumidorNights, GetHumidorNights(leaf) + 1);
+            if (GetFermentPoints(leaf) >= FermentPoints)
+            {
+                MakeFermented(leaf);
+            }
         }
 
         public static void MakeFermented(GameItem leaf)
@@ -108,6 +151,7 @@ namespace NicotineHustle
             leaf.shortDescription = TobaccoMod.L("item_tobacco_leaf_fermented_desc");
             leaf.unitValue = TobaccoItems.FermentedLeafValue;
             leaf.SetSpriteAndShapeFromMod(TobaccoMod.ModId, TobaccoIds.SpriteLeafFermented);
+            TobaccoExtraction.SetupLeaf(leaf);
             leaf.Validate();
         }
 

@@ -1,3 +1,5 @@
+using System;
+
 namespace NicotineHustle
 {
     /// <summary>
@@ -46,6 +48,13 @@ namespace NicotineHustle
 
         public static void Register(ModItemDirectory directory)
         {
+            // 1.7.0: game data the pods rely on. All of it is added once and only refreshed
+            // later (this hook runs whenever a scene builds the item directory), before any of
+            // the factories below can run: leaves and pods hold amounts of our liquids.
+            TobaccoExtraction.RegisterLiquids();
+            TobaccoPods.RegisterRecipes();
+            TobaccoPods.RegisterPrebuilt();
+
             directory.Add(TobaccoIds.Seed, CreateSeed);
             directory.Add(TobaccoIds.Leaf, CreateLeaf);
             directory.Add(TobaccoIds.Papers, CreatePapers);
@@ -64,9 +73,14 @@ namespace NicotineHustle
             directory.Add(TobaccoIds.CornKernels, CreateCornKernels);
             directory.Add(TobaccoIds.KernelBottle, CreateKernelBottle);
             directory.Add(TobaccoIds.PopcornBottle, CreatePopcornBottle);
+            directory.Add(TobaccoIds.Pod, TobaccoPods.CreatePod);
+            directory.Add(TobaccoIds.Refill, TobaccoPods.CreateRefill);
+            directory.Add(TobaccoIds.PodDevice, TobaccoPods.CreateDevice);
+            directory.Add(TobaccoIds.PodDeviceChip, TobaccoPods.CreateDeviceChip);
+            directory.Add(TobaccoIds.Humidor, TobaccoHumidor.Create);
         }
 
-        private static GameItem NewItem(string id, string sprite)
+        internal static GameItem NewItem(string id, string sprite)
         {
             GameItem item = ItemDirectory.CreateEmptyItem(id);
             item.SetSpriteAndShapeFromMod(TobaccoMod.ModId, sprite);
@@ -100,6 +114,10 @@ namespace NicotineHustle
             AudioHelper.InitLeafy(item);
             // Runs for every owned item at the end of each night.
             item.onCycleEndSlotItemFunc = (GameItem self, GameInventory _, SlotMarker __) => TobaccoCuring.OnNight(self);
+            // 1.7.0: blendable (nicotine extraction); refreshed after loading because a save
+            // brings back the tags it had, and leaves saved by older versions had none.
+            TobaccoExtraction.SetupLeaf(item);
+            item.onLoaded = (Action<GameItem>)Delegate.Combine(item.onLoaded, new Action<GameItem>(TobaccoExtraction.SetupLeaf));
             return item;
         }
 

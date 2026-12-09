@@ -16,6 +16,67 @@ namespace NicotineHustle
             ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: counterfeit kit", GiveCounterfeitKit);
             ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: cigar & corn kit", GiveCigarAndCornKit);
             ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: ferment all cured leaves now", FermentAllLeaves);
+            // 1.7.0
+            ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: nicotine lab kit", GiveLabKit);
+            ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: pod kit", GivePodKit);
+            ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: scavenged pods", GiveScavengedPods);
+            ModHelper.AddDebugFunction(modId, ModHelper.DEBUG_CATEGORY_SPAWN, "Tobacco: humidor kit", GiveHumidorKit);
+        }
+
+        /// <summary>A Humidor, 4 cured leaves to ferment in it and a cigar to age.</summary>
+        private static void GiveHumidorKit()
+        {
+            Deliver(TobaccoIds.Humidor, 1);
+            GiveLeaves(4, fermented: false);
+            Deliver(TobaccoIds.Cigar, 1);
+        }
+
+        /// <summary>
+        /// 4 cured and 2 fermented leaves, an empty 100 ml cylinder for the Blender, a 50 ml
+        /// cylinder of alcohol for the extraction, and a 25 ml cylinder holding 10 ml of dry
+        /// nicotine to try the Chem Finisher recipes straight away.
+        /// </summary>
+        private static void GiveLabKit()
+        {
+            GiveLeaves(4, fermented: false);
+            GiveLeaves(2, fermented: true);
+            Deliver("100ml_cylinder", 1);
+            Deliver(Filled("50ml_cylinder", "alcohol", 45000));
+            Deliver(Filled("25ml_cylinder", TobaccoIds.LiquidNicotine, 10000));
+        }
+
+        /// <summary>2 pods, 2 refills, an empty Luxury Pod Device, its chip and one print's materials.</summary>
+        private static void GivePodKit()
+        {
+            Deliver(TobaccoIds.Pod, 2);
+            Deliver(TobaccoIds.Refill, 2);
+            Deliver(TobaccoIds.PodDevice, 1);
+            Deliver(TobaccoIds.PodDeviceChip, 1);
+            Deliver(TobaccoIds.Filament, TobaccoPods.ChipFilament);
+            Deliver(TobaccoIds.ElectronicParts, TobaccoPods.ChipElectronics);
+        }
+
+        /// <summary>What scavengers bring, through the same builders: 3 pods, a device, a refill.</summary>
+        private static void GiveScavengedPods()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                Deliver(ItemSpawner.Spawn(TobaccoIds.UsedPod));
+            }
+            Deliver(ItemSpawner.Spawn(TobaccoIds.UsedPodDevice));
+            Deliver(ItemSpawner.Spawn(TobaccoIds.UsedRefill));
+        }
+
+        private static GameItem Filled(string containerId, string liquidId, int microlitres)
+        {
+            GameItem container = DirectoryMaster.Item(containerId);
+            if (container != null)
+            {
+                WaterHelper.AddLiquid(container, liquidId, microlitres);
+                WaterFeatureHelper.UpdateWaterFeature(container, isExpose: true);
+                SpriteHelper.UpdateWaterContainerSprite(container);
+            }
+            return container;
         }
 
         /// <summary>3 tobacco seeds and 2 booklets of rolling papers.</summary>

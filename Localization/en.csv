@@ -6,7 +6,7 @@ item_tobacco_seed_desc,Plant it in a Hydroponic System. Grows broad tobacco leav
 item_tobacco_leaf_name,Green Tobacco Leaf
 item_tobacco_leaf_desc,Freshly harvested. Cures by itself after 2 nights in the shop, or in 1 night inside a powered AgeWell.
 item_tobacco_leaf_cured_name,Cured Tobacco Leaf
-item_tobacco_leaf_cured_desc,Golden and dry. Roll it with Rolling Papers or Dried Corn Husks, or press three in a Cigar Mold. Ferments into dark tobacco in a powered AgeWell.
+item_tobacco_leaf_cured_desc,Golden and dry. Roll it with Rolling Papers or Dried Corn Husks, or press three in a Cigar Mold. Ferments into dark tobacco in a powered AgeWell or a Humidor.
 item_tobacco_leaf_fermented_name,Fermented Tobacco Leaf
 item_tobacco_leaf_fermented_desc,Dark and strong, fermented in the AgeWell. Rolling Papers turn it into Cuban cigarettes; three in a Cigar Mold make a Cuban cigar.
 item_rolling_papers_name,Rolling Papers
@@ -50,7 +50,7 @@ mold_need_leaves,The mold needs {0} cured tobacco leaves.
 tooltip_corn_popping,On the Heating Plate: popping {0}%
 tooltip_corn_popcorn_hint,Pops into popcorn on a Heating Plate that is turned on
 item_cigar_name,Hand-Rolled Cigar
-item_cigar_desc,Three cured leaves pressed in a mold. Gains value as it ages, faster inside a powered AgeWell. Only smokers (Nicotine Addiction perk) can smoke it.
+item_cigar_desc,Three cured leaves pressed in a mold. Gains value as it ages, faster inside a powered AgeWell or a Humidor. Only smokers (Nicotine Addiction perk) can smoke it.
 item_cigar_flavor,Filler, binder and wrapper, all from the back room.
 item_cuban_cigar_name,Cuban Cigar
 item_cuban_cigar_desc,Rolled from three fermented leaves. A luxury that gains value as it ages, faster inside a powered AgeWell. Only smokers (Nicotine Addiction perk) can smoke it.
@@ -63,7 +63,7 @@ tooltip_leaf_cured,Cured - ready to roll
 tooltip_leaf_fermented,Fermented - dark tobacco
 tooltip_leaf_fermenting,Fermenting: {0}/{1} days
 tooltip_leaf_fermenting_hint,Ferments in the AgeWell while it has power
-tooltip_leaf_ferment_hint,Ferments into dark tobacco in a powered AgeWell
+tooltip_leaf_ferment_hint,Ferments into dark tobacco in a powered AgeWell or a Humidor
 tooltip_papers_left,Papers left: {0}
 tooltip_husks_left,Husks left: {0}
 tooltip_mold_leaves,Leaves in the mold: {0}/{1}
@@ -76,3 +76,34 @@ item_counterfeit_box_desc,An empty fake Hemingway box. Drag a bundle of Hand-Rol
 item_counterfeit_box_flavor,The seal is a sticker. The sticker is crooked.
 item_box_chip_name,3D Printer Chip (x{0} Hemingway Box)
 item_box_chip_desc,A 3D Printer blueprint for empty fake Hemingway boxes. Uses 3D Printing Filament.
+# 1.7.0: nicotine pods
+liquid_tobacco_mush,Tobacco Mush
+liquid_nicotine,Nicotine
+item_nicotine_pod_name,Disposable Nicotine Pod
+item_nicotine_pod_desc,Made in a Chem Finisher from your own tobacco's nicotine. {0} uses; its purity sets the price and how long it keeps withdrawal away. Customers looking for substances buy it. Only smokers (Nicotine Addiction perk) can use it.
+item_nicotine_pod_flavor,Sweet, smooth and gone in three puffs.
+item_nicotine_refill_name,Nicotine Refill
+item_nicotine_refill_desc,Fills an empty Luxury Pod Device with {0} uses: drag it onto the device, or select it and click the device. Made in a Chem Finisher; its purity carries over to the charge.
+item_nicotine_refill_flavor,Sealed for freshness. Allegedly.
+item_pod_device_name,Luxury Pod Device
+item_pod_device_desc,Refillable, lacquered and trimmed in gold. A Nicotine Refill gives it {0} uses; every use wears it a little, and a worn-out device stops working until you repair it with Electronic Parts (Common). A Screwdriver takes it apart. Luxury buyers pay well for a full one. Only smokers (Nicotine Addiction perk) can use it.
+item_pod_device_flavor,For people who would never be seen with a disposable.
+item_pod_chip_name,3D Printer Chip (x{0} Luxury Pod Device)
+item_pod_chip_desc,A 3D Printer blueprint for an empty Luxury Pod Device. Uses 3D Printing Filament and Electronic Parts (Common).
+tooltip_pod_uses,Uses left: {0}/{1}
+tooltip_device_charge,Charge: {0}/{1} uses ({2})
+tooltip_device_empty,Empty
+tooltip_device_refill_hint,Drag a Nicotine Refill onto it to fill it
+tooltip_device_worn_out,Worn out: it no longer works
+tooltip_refill_hint,Drag onto an empty Luxury Pod Device to fill it
+tooltip_leaf_extract_hint,In a Blender it becomes Tobacco Mush, for nicotine
+tooltip_device_repair_hint,Drag Electronic Parts (Common) onto it to repair it (+{0} durability)
+tooltip_device_disassemble_hint,Or take it apart with a Screwdriver: {0} Electronic Parts (Common) and {1} 3D Printing Filament back
+# 1.7.0: humidor
+item_humidor_name,Humidor
+item_humidor_desc,A lacquered box that ages tobacco with no power. Cured leaves inside ferment into dark tobacco in {0} nights, and cigars gain an extra day of age each night. Holds 12 leaves or 8 cigars.
+item_humidor_flavor,Keeps the humidity just right, and the shop smelling better.
+humidor_panel,Leaves and cigars
+tooltip_leaf_humidor,Fermenting in the humidor: {0}/{1} nights
+tooltip_cigar_in_humidor,In the humidor: an extra day of age each night
+tooltip_agewell_rate,This AgeWell: +{0} days per night (+1 per 125% Quality)

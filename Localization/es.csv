@@ -6,7 +6,7 @@ item_tobacco_seed_desc,Plántala en un sistema hidropónico. Da hojas de tabaco 
 item_tobacco_leaf_name,Hoja de tabaco verde
 item_tobacco_leaf_desc,Recién cosechada. Se cura sola tras 2 noches en la tienda, o en 1 noche dentro de un Madurabién con energía.
 item_tobacco_leaf_cured_name,Hoja de tabaco curada
-item_tobacco_leaf_cured_desc,Dorada y seca. Líala con papel de liar o con chala seca, o prensa tres en un molde de puros. Fermenta como tabaco negro en un Madurabién con energía.
+item_tobacco_leaf_cured_desc,Dorada y seca. Líala con papel de liar o con chala seca, o prensa tres en un molde de puros. Fermenta como tabaco negro en un Madurabién con energía o en un humidor.
 item_tobacco_leaf_fermented_name,Hoja de tabaco fermentada
 item_tobacco_leaf_fermented_desc,Oscura y fuerte, fermentada en el Madurabién. Con papel de liar se hacen cigarrillos cubanos; tres en un molde de puros hacen un puro cubano.
 item_rolling_papers_name,Papel de liar
@@ -50,7 +50,7 @@ mold_need_leaves,El molde necesita {0} hojas de tabaco curadas.
 tooltip_corn_popping,En la placa calefactora: estallando {0}%
 tooltip_corn_popcorn_hint,Se convierte en palomitas en una placa calefactora encendida
 item_cigar_name,Puro artesanal
-item_cigar_desc,Tres hojas curadas prensadas en un molde. Gana valor con el tiempo, más rápido dentro de un Madurabién con energía. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlo.
+item_cigar_desc,Tres hojas curadas prensadas en un molde. Gana valor con el tiempo, más rápido dentro de un Madurabién con energía o de un humidor. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlo.
 item_cigar_flavor,Tripa, capote y capa, todo de la trastienda.
 item_cuban_cigar_name,Puro cubano
 item_cuban_cigar_desc,Liado con tres hojas fermentadas. Un lujo que gana valor con el tiempo, más rápido dentro de un Madurabién con energía. Solo los fumadores (rasgo Adicción a la nicotina) pueden fumarlo.
@@ -63,7 +63,7 @@ tooltip_leaf_cured,Curada - lista para liar
 tooltip_leaf_fermented,Fermentada - tabaco negro
 tooltip_leaf_fermenting,Fermentando: {0}/{1} días
 tooltip_leaf_fermenting_hint,Fermenta en el Madurabién mientras tenga energía
-tooltip_leaf_ferment_hint,Fermenta como tabaco negro en un Madurabién con energía
+tooltip_leaf_ferment_hint,Fermenta como tabaco negro en un Madurabién con energía o en un humidor
 tooltip_papers_left,Papeles restantes: {0}
 tooltip_husks_left,Chala restante: {0}
 tooltip_mold_leaves,Hojas en el molde: {0}/{1}
@@ -76,3 +76,34 @@ item_counterfeit_box_desc,Una caja Hemingway falsa y vacía. Arrastra un paquete
 item_counterfeit_box_flavor,El precinto es una pegatina. La pegatina está torcida.
 item_box_chip_name,Microchip de impresión 3D (caja Hemingway, {0})
 item_box_chip_desc,Un plano para la impresora 3D que imprime cajas Hemingway falsas y vacías. Usa filamentos 3D.
+# 1.7.0: pods de nicotina
+liquid_tobacco_mush,Pasta de tabaco
+liquid_nicotine,Nicotina
+item_nicotine_pod_name,Pod de nicotina desechable
+item_nicotine_pod_desc,Hecho en una Estación de acabado con la nicotina de tu propio tabaco. {0} usos; su pureza fija el precio y cuánto tiempo aleja la abstinencia. Los clientes que buscan sustancias lo compran. Solo los fumadores (rasgo Adicción a la nicotina) pueden usarlo.
+item_nicotine_pod_flavor,Dulce, suave y se acaba en tres caladas.
+item_nicotine_refill_name,Recarga de nicotina
+item_nicotine_refill_desc,Llena un Pod de lujo vacío con {0} usos: arrástrala sobre el dispositivo, o selecciónala y haz clic en el dispositivo. Se hace en una Estación de acabado; su pureza pasa a la carga.
+item_nicotine_refill_flavor,Sellada para conservar la frescura. Supuestamente.
+item_pod_device_name,Pod de lujo
+item_pod_device_desc,Recargable, lacado y con detalles dorados. Una Recarga de nicotina le da {0} usos; cada uso lo desgasta un poco y, gastado del todo, deja de funcionar hasta que lo repares con componentes electrónicos (común). Un destornillador lo desmonta. Los compradores de lujo pagan bien por uno lleno. Solo los fumadores (rasgo Adicción a la nicotina) pueden usarlo.
+item_pod_device_flavor,Para quienes jamás se dejarían ver con uno desechable.
+item_pod_chip_name,Microchip de impresión 3D (pod de lujo, {0})
+item_pod_chip_desc,Un plano para la impresora 3D que imprime un Pod de lujo vacío. Usa filamentos 3D y componentes electrónicos (común).
+tooltip_pod_uses,Usos restantes: {0}/{1}
+tooltip_device_charge,Carga: {0}/{1} usos ({2})
+tooltip_device_empty,Vacío
+tooltip_device_refill_hint,Arrastra una Recarga de nicotina encima para llenarlo
+tooltip_device_worn_out,Gastado: ya no funciona
+tooltip_refill_hint,Arrástrala sobre un Pod de lujo vacío para llenarlo
+tooltip_leaf_extract_hint,En una Mezcladora se vuelve Pasta de tabaco, para la nicotina
+tooltip_device_repair_hint,Arrastra componentes electrónicos (común) encima para repararlo (+{0} de durabilidad)
+tooltip_device_disassemble_hint,O desmóntalo con un destornillador: recuperas {0} componentes electrónicos (común) y {1} filamentos 3D
+# 1.7.0: humidor
+item_humidor_name,Humidor
+item_humidor_desc,Una caja lacada que añeja el tabaco sin energía. Las hojas curadas fermentan dentro como tabaco negro en {0} noches, y los puros ganan un día extra de edad cada noche. Caben 12 hojas u 8 puros.
+item_humidor_flavor,Mantiene la humedad justa, y la tienda huele mejor.
+humidor_panel,Hojas y puros
+tooltip_leaf_humidor,Fermentando en el humidor: {0}/{1} noches
+tooltip_cigar_in_humidor,En el humidor: un día extra de edad cada noche
+tooltip_agewell_rate,Este Madurabién: +{0} días por noche (+1 cada 125% de Calidad)

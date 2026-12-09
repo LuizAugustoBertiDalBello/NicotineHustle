@@ -17,6 +17,13 @@ namespace NicotineHustle
     /// AgeWellPatch calls Extend on every AgeWell the game creates (new ones and the ones
     /// rebuilt from a save), and Extend wraps the machine's own delegates: vanilla code
     /// still runs first, we only add the tobacco part around it.
+    ///
+    /// Other mods may replace the shelf's add rule afterwards (More Device Upgrades swaps in
+    /// its own filter when it builds the machine, on load and every night). The shelf's rule
+    /// is only read in GameGridInventory.MayHaveValidInventorySlot, so AgeWellShelfPatch
+    /// checks there: when tobacco is refused by an AgeWell shelf whose rule no longer includes
+    /// ours, EnsureTobaccoRule chains ours onto whatever rule is there now (keeping it, so the
+    /// other mod's own additions still work) and the check runs again.
     /// </summary>
     internal static class TobaccoAgeWell
     {
@@ -24,6 +31,9 @@ namespace NicotineHustle
         // 0 battery, 1 modules, 2 wine shelf grid, 3 instructions.
         private const int ModulePanel = 1;
         private const int ShelfPanel = 2;
+
+        // The shelf rules we built, to tell them from a rule another mod put in their place.
+        private static readonly HashSet<Func<GameItem, GameInventory, bool>> OurRules = new HashSet<Func<GameItem, GameInventory, bool>>();
 
         public static void Extend(GameItem machine)
         {
@@ -41,34 +51,84 @@ namespace NicotineHustle
             }
 
             // 1) The shelf accepts the player's leaves and cigars besides finished wine.
-            Func<GameItem, GameInventory, bool> vanillaMayAdd = shelf.mayInventoryAddItemFunc;
-            shelf.mayInventoryAddItemFunc = (GameItem item, GameInventory inventory) =>
-                (vanillaMayAdd != null && vanillaMayAdd(item, inventory))
-                || (IsTobacco(item) && GeneralHelper.IsItemOwned(item));
+            EnsureTobaccoRule(shelf);
 
             // 2) Each night: run the vanilla aging, then the tobacco.
             Action<GameItem, GameInventory, SlotMarker> vanillaCycle = machine.onCycleEndSlotItemFunc;
             machine.onCycleEndSlotItemFunc = delegate(GameItem self, GameInventory inventory, SlotMarker slot)
             {
-                bool hasWine = GraphUtils.FindAllChildrenType(shelf, (GameItem w) => MachineWineRack.CanAgeWine(w)).Count > 0;
+                // The panels are looked up each night, in case another mod rebuilt one.
+                GameGridInventory nightShelf = MachineHelper.GetBodyStorage(machine, ShelfPanel) as GameGridInventory ?? shelf;
+                GameGridInventory nightModules = MachineHelper.GetBodyStorage(machine, ModulePanel) as GameGridInventory ?? modules;
+                GameSlotInventory nightBattery = MachineHelper.GetBatterySlot(machine) ?? battery;
+                bool hasWine = GraphUtils.FindAllChildrenType(nightShelf, (GameItem w) => MachineWineRack.CanAgeWine(w)).Count > 0;
                 // Vanilla draws one power cycle when there is wine; check before it does.
-                bool wineCyclePowered = hasWine && MachineHelper.CanPower(machine, battery);
+                bool wineCyclePowered = hasWine && MachineHelper.CanPower(machine, nightBattery);
                 vanillaCycle?.Invoke(self, inventory, slot);
-                ProcessTobacco(machine, shelf, modules, battery, hasWine, wineCyclePowered);
+                ProcessTobacco(machine, nightShelf, nightModules, nightBattery, hasWine, wineCyclePowered);
             };
 
             // 3) Draw leaves and cigars instead of a bottle end where they sit.
             Func<GameItem, List<ItemSpriteModifier>> vanillaSprites = machine.getItemSpriteModifierForItemFunc;
-            machine.getItemSpriteModifierForItemFunc = (GameItem self) => DrawTobacco(shelf, vanillaSprites?.Invoke(self));
+            machine.getItemSpriteModifierForItemFunc = (GameItem self) =>
+                DrawTobacco(MachineHelper.GetBodyStorage(machine, ShelfPanel) as GameGridInventory ?? shelf, vanillaSprites?.Invoke(self));
+        }
+
+        /// <summary>
+        /// Makes the shelf's add rule also accept the player's leaves and cigars, keeping the
+        /// rule that is there now. Returns true if it had to (the rule was not one of ours).
+        /// </summary>
+        public static bool EnsureTobaccoRule(GameGridInventory shelf)
+        {
+            if (shelf == null)
+            {
+                return false;
+            }
+            Func<GameItem, GameInventory, bool> current = shelf.mayInventoryAddItemFunc;
+            if (current != null && OurRules.Contains(current))
+            {
+                return false;
+            }
+            Func<GameItem, GameInventory, bool> rule = (GameItem item, GameInventory inventory) =>
+                (current != null && current.InvokeAllReduce(item, inventory, InvokeFuncExtensions.BoolReduceOR))
+                || (IsTobacco(item) && GeneralHelper.IsItemOwned(item));
+            if (OurRules.Count > 256)
+            {
+                OurRules.Clear();
+            }
+            OurRules.Add(rule);
+            shelf.mayInventoryAddItemFunc = rule;
+            return true;
+        }
+
+        /// <summary>The wine shelf of an AgeWell (not its module bay or battery slot).</summary>
+        public static bool IsAgeWellShelf(GameInventory inventory)
+        {
+            GameItem machine = inventory?.GetParentItem();
+            return machine != null
+                && machine.identifier == TobaccoIds.AgeWell
+                && MachineHelper.GetBodyStorage(machine, ShelfPanel) == inventory;
         }
 
         public static bool IsInAgeWell(GameItem item)
         {
-            GameItem parent = item?.parentInventory?.GetParentItem();
-            return parent != null && parent.identifier == TobaccoIds.AgeWell;
+            return GetAgeWell(item) != null;
         }
 
-        private static bool IsTobacco(GameItem item)
+        /// <summary>The AgeWell an item sits in, or null.</summary>
+        public static GameItem GetAgeWell(GameItem item)
+        {
+            GameItem parent = item?.parentInventory?.GetParentItem();
+            return parent != null && parent.identifier == TobaccoIds.AgeWell ? parent : null;
+        }
+
+        /// <summary>Aging days a powered night gives, the wine's rule: 1, plus 1 per 125 Quality.</summary>
+        public static int GetAgingDays(GameItem machine)
+        {
+            return Math.Max(1, MachineWineRack.GetAgingDays(machine));
+        }
+
+        public static bool IsTobacco(GameItem item)
         {
             return TobaccoCuring.IsLeaf(item) || TobaccoCigars.IsCigar(item);
         }
@@ -96,7 +156,7 @@ namespace NicotineHustle
             {
                 return;   // no power: green leaves still cure the normal way, in two nights
             }
-            int days = Math.Max(1, MachineWineRack.GetAgingDays(machine));
+            int days = GetAgingDays(machine);
             foreach (GameItem item in items)
             {
                 if (TobaccoCigars.IsCigar(item))
