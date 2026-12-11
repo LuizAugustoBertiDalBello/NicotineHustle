@@ -9,13 +9,17 @@ namespace NicotineHustle
     /// seller below so our goods come with theirs.
     ///
     ///  * Retired Farmer (weekly, sells seeds and hydroponic gear): tobacco seeds, a corn
-    ///    seed and rolling papers, every visit, and sometimes a Humidor (1.7.0). His counter is
-    ///    already full of vanilla stock, so ours goes on first: added last, it would be thrown
-    ///    away for lack of room.
-    ///  * Hydroponic Farmer and the small farmers (random visitors, nearly empty counter):
-    ///    chances of seeds, papers, corn husks, ears of corn, green leaves, the Cigar Mold and
-    ///    (Hydroponic Farmer, 1.7.0) a Humidor.
+    ///    seed and rolling papers, every visit, sometimes a Humidor (1.7.0), and (1.7.1) the
+    ///    Cigar Mold on half his visits while the player owns none. His counter is already full
+    ///    of vanilla stock, so ours goes on first: added last, it would be thrown away for lack
+    ///    of room.
+    ///  * Hydroponic Farmer and the small farmers (nearly empty counter): chances of seeds,
+    ///    papers, corn husks, ears of corn, green leaves, the Cigar Mold and (Hydroponic Farmer,
+    ///    1.7.0) a Humidor. The Hydroponic Farmer is no random visitor: in 0.46D he only comes
+    ///    through the Seller Referral Service, as one of the four sellers it sends.
     ///  * Shady Farmer (chemist path): cured and fermented leaves, sometimes the mold.
+    ///  * The general Scavenger (1.7.1): sometimes a second-hand Cigar Mold, so a store off the
+    ///    chemist path without the Retired Farmer can still find one.
     ///  * Retired Gunsmith (weekly, sells the 3D Printer and its chips): the fake-box chip.
     ///
     /// 1.7.0, nicotine pods (TobaccoPods):
@@ -39,7 +43,16 @@ namespace NicotineHustle
             Fermented
         }
 
-        /// <summary>Retired Farmer: a small, sure supply (5 cells of counter, 9 with a humidor).</summary>
+        /// <summary>Chance that the Retired Farmer brings a Cigar Mold, while the player owns none.</summary>
+        public const int RetiredFarmerMoldChance = 50;
+
+        /// <summary>Chance that the general Scavenger brings a second-hand Cigar Mold.</summary>
+        public const int ScavengerMoldChance = 20;
+
+        /// <summary>
+        /// Retired Farmer: a small, sure supply (5 cells of counter, 9 with a humidor, 4 more
+        /// with a mold).
+        /// </summary>
         public static void RetiredFarmerStock()
         {
             Offer(TobaccoIds.Seed, 2);
@@ -48,6 +61,13 @@ namespace NicotineHustle
             if (RNG.Roll(35))
             {
                 Offer(TobaccoIds.Humidor, 1);
+            }
+            // The one tobacco seller any store can unlock (Wild Network, Hydroponic): until the
+            // player has a mold, he brings one now and then. Once they own one he stops, so his
+            // hydroponic gear keeps its room on the counter.
+            if (RNG.Roll(RetiredFarmerMoldChance) && !PlayerOwns(TobaccoIds.CigarMold))
+            {
+                Offer(TobaccoIds.CigarMold, 1);
             }
         }
 
@@ -204,9 +224,18 @@ namespace NicotineHustle
             }
         }
 
-        /// <summary>The general scavenger: whatever pods turned up, in whatever state.</summary>
+        /// <summary>
+        /// The general scavenger: whatever pods turned up, in whatever state, and now and then a
+        /// Cigar Mold, second-hand as its flavor text says. He visits every store, so he is how
+        /// a player off the chemist path finds one without the Retired Farmer.
+        /// </summary>
         public static void ScavengerStock()
         {
+            // First, so a full hand of pods never leaves the mold without room on the counter.
+            if (RNG.Roll(ScavengerMoldChance))
+            {
+                Offer(TobaccoIds.CigarMold, 1);
+            }
             if (RNG.Roll(35))
             {
                 OfferBuilt(TobaccoPods.CreateUsedPod, RNG.GetRandomInt(1, 2));
@@ -309,6 +338,15 @@ namespace NicotineHustle
             {
                 TobaccoMod.Warn("could not add tobacco goods for '" + client?.identifier + "': " + e);
             }
+        }
+
+        /// <summary>
+        /// Whether the player owns an item anywhere in the store (counters, shelves, storage,
+        /// inside containers): the game's own check, PlayerStore.IsPlayerOwnThisItem.
+        /// </summary>
+        private static bool PlayerOwns(string itemId)
+        {
+            return PlayerStore.Instance != null && PlayerStore.Instance.IsPlayerOwnThisItem(itemId);
         }
 
         private static void Offer(string itemId, int count)

@@ -1,8 +1,6 @@
-{version}: nicotine pods.
-- Extract nicotine from your tobacco with the game's chemistry: Blender, then a Heating Plate with alcohol at 50-78 °C, then filter and Evaporator, then two new Chem Finisher recipes.
-- New items: Disposable Nicotine Pod (3 uses), Nicotine Refill, and the Luxury Pod Device: refillable, a luxury item, printed on the 3D Printer with its new chip, worn a little by every use, repaired with Electronic Parts (Common) and taken apart with a Screwdriver.
-- Sold by the Lower Level Chemist, the Upper Level Pharmacist (stolen, like his other goods) and the Retired Chemist when his counter has room. Scavengers find used pods in every state at the Dumping Grounds and bring them to your shop.
-- Cured and fermented leaves now mention the Blender in their tooltip.
-- New Humidor: a box that ages tobacco with no power, apart from the AgeWell. Cured leaves ferment in 5 nights, cigars gain an extra day of age each night; 12 leaves or 8 cigars. Sold by the Retired Farmer and the Hydroponic Farmer. Thanks to the player who suggested it in the comments!
-- Works with More Device Upgrades: its upgraded AgeWell takes tobacco again.
-- Leaves and cigars on an AgeWell show how many days a night it gives (+1 per 125% Quality, like wine).
+{version}: the Cigar Mold is easier to find, leaves are a Chemical Supply, and Brazilian Portuguese.
+- The Retired Farmer now brings a Cigar Mold on about half his visits, until you own one. Any store can unlock him in the Wild Network (Hydroponic).
+- The Scavenger sometimes brings a second-hand one.
+- Until now only the Shady Farmer (chemist path) and the Hydroponic Farmer sold it, and the Hydroponic Farmer only comes through the Seller Referral Service, so most stores never saw one.
+- Tobacco leaves are now a Chemical Supply, like Dream Cap: the chemists buy them instead of the material buyers. Leaves already in your saves switch over too.
+- The Workshop page now has a Brazilian Portuguese version, and the mod's texts are translated, ready for when the game adds Portuguese (0.46D doesn't have it yet).

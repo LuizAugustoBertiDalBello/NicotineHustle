@@ -108,7 +108,7 @@ namespace NicotineHustle
             GameItem item = NewItem(TobaccoIds.Leaf, TobaccoIds.SpriteLeafGreen);
             item.name = TobaccoMod.L("item_tobacco_leaf_name");
             item.shortDescription = TobaccoMod.L("item_tobacco_leaf_desc");
-            item.SetGameItemType("MATERIAL");
+            SetLeafType(item);
             item.EnableTag(TobaccoIds.TagLeaf);
             item.unitValue = GreenLeafValue;
             AudioHelper.InitLeafy(item);
@@ -118,7 +118,25 @@ namespace NicotineHustle
             // brings back the tags it had, and leaves saved by older versions had none.
             TobaccoExtraction.SetupLeaf(item);
             item.onLoaded = (Action<GameItem>)Delegate.Combine(item.onLoaded, new Action<GameItem>(TobaccoExtraction.SetupLeaf));
+            // 1.7.1: a save brings back the item types it had too, so leaves saved as a
+            // Material are switched over when they load.
+            item.onLoaded = (Action<GameItem>)Delegate.Combine(item.onLoaded, new Action<GameItem>(SetLeafType));
             return item;
+        }
+
+        /// <summary>
+        /// 1.7.1: tobacco leaves are a Chemical Supply, like the game's Dream Cap, and no longer
+        /// a Material: the chemists buy them now (Lower Level Chemist, the Shady Buyer, Ashish).
+        /// Unlike Dream Cap they are not contraband.
+        /// </summary>
+        private static void SetLeafType(GameItem leaf)
+        {
+            if (leaf == null)
+            {
+                return;
+            }
+            leaf.RemoveGameItemType("MATERIAL");
+            leaf.SetGameItemType("CHEMICAL_SUPPLIES");
         }
 
         // ----------------------------------------------------------- cigarettes --

@@ -46,23 +46,24 @@ Extract nicotine from your own tobacco with the game's chemistry machines, the w
 [h2]Where to buy[/h2]
 [table]
 [tr][th]Seller[/th][th]What they bring[/th][/tr]
-[tr][td]Retired Farmer[/td][td]Tobacco seeds, corn seeds and rolling papers, every visit; sometimes a Humidor[/td][/tr]
-[tr][td]Hydroponic Farmer[/td][td]Seeds, papers, husks, green leaves, ears of corn, sometimes a Cigar Mold or a Humidor[/td][/tr]
+[tr][td]Retired Farmer[/td][td]Tobacco seeds, corn seeds and rolling papers, every visit; sometimes a Humidor, and a Cigar Mold until you own one[/td][/tr]
+[tr][td]Hydroponic Farmer (Seller Referral)[/td][td]Seeds, papers, husks, green leaves, ears of corn, sometimes a Cigar Mold or a Humidor[/td][/tr]
 [tr][td]Farmers from events[/td][td]Green leaves, husks, ears of corn, tobacco seeds[/td][/tr]
 [tr][td]Shady Farmer[/td][td]Fermented and cured leaves, sometimes a Cigar Mold[/td][/tr]
 [tr][td]Retired Gunsmith[/td][td]The 3D Printer chip for Hemingway boxes[/td][/tr]
 [tr][td]Lower Level Chemist[/td][td]Disposable pods, refills, the pod device chip, sometimes a device[/td][/tr]
 [tr][td]Upper Level Pharmacist[/td][td]A new, full Luxury Pod Device and premium refills (stolen, like all his goods)[/td][/tr]
 [tr][td]Retired Chemist[/td][td]Pods, a refill and the chip, when his counter has room left[/td][/tr]
-[tr][td]Scavengers[/td][td]Used pods, refills and devices in random states[/td][/tr]
+[tr][td]Scavengers[/td][td]Used pods, refills and devices in random states; sometimes a used Cigar Mold[/td][/tr]
 [/table]
 
 [h2]Good to know[/h2]
 [list]
+[*]Tobacco leaves are a Chemical Supply, like Dream Cap: the chemists buy them.
 [*]Cigarettes, cigars and pods are substances, so the customers who buy cigarette packs buy them too. Cigars and the pod device also interest luxury buyers.
 [*]You can smoke or vape them with the Nicotine Addiction perk, like the game's own packs.
 [*]Made for game version 0.46D. Asks for no special permissions (no capabilities).
-[*]Text in English, Spanish and Russian.
+[*]Text in English, Spanish and Russian. Brazilian Portuguese is ready for when the game adds the language.
 [/list]
 
 [h2]What it changes in the game[/h2]

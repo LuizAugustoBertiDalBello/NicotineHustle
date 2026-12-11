@@ -30,6 +30,8 @@ workshop.cfg                  settings: which folder to upload, title, visibilit
 description.txt               the Workshop page text (Steam BBCode)
 description_ru.txt            the Russian page, shown to people using Steam in Russian
                               (title.russian and description_file.russian in workshop.cfg)
+description_ptbr.txt          the Brazilian Portuguese page, shown to people using Steam in
+                              Brazilian Portuguese (title.brazilian and description_file.brazilian)
 changenote.txt                the change note for the next upload
 preview.png                   the Workshop picture (1280x720, must stay under 1 MB)
 

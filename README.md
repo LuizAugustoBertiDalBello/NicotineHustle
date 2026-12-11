@@ -18,6 +18,8 @@ Grow tobacco and corn in your Hydroponic Systems, cure and ferment the leaves, a
 | Cured Tobacco Leaf (same item, marked as cured) | 16 | New name, sprite and value. Used for papers, corn husks and the cigar mold. |
 | Fermented Tobacco Leaf (same item, marked as fermented) | 24 | Dark tobacco. Made in the **AgeWell**: 3 aging days with the machine powered (1 per night; *Quality* modules add +1 per 125%, the same rule as wine). Or in a **Humidor**, with no power, in 5 nights. Both count toward the same fermentation, so a leaf can start in one and finish in the other. |
 
+Leaves are a **Chemical Supply** (1.7.1), like the game's Dream Cap, so the chemists buy them (the Lower Level Chemist, the Shady Buyer, Ashish), not the material buyers. Unlike Dream Cap they are not contraband. Leaves from older saves switch over when they load.
+
 ### The AgeWell (the wine aging machine)
 Leaves and cigars fit on the AgeWell's shelf. On a night when the machine has power:
 - green leaves cure at once (**1 night instead of 2**);
@@ -95,8 +97,8 @@ Nothing is bought over the phone: the game's own sellers bring the mod's items a
 
 | Seller | When they show up | What they bring from the mod |
 |---|---|---|
-| **Retired Farmer** | Once a week (Farmer start, or the contact unlocked in the base game) | Always: 2 tobacco seeds, 1 corn seed and 2 rolling papers. Sometimes (35%) a Humidor |
-| **Hydroponic Farmer** | Random seller | Chances: tobacco seeds (60%) and corn seeds (40%), papers (50%), corn husks (35%), 2–3 green leaves (35%), 2–3 ears of corn (35%), cigar mold (15%), humidor (25%) |
+| **Retired Farmer** | Once a week (Farmer start, or the contact unlocked in the base game's Wild Network, Hydroponic) | Always: 2 tobacco seeds, 1 corn seed and 2 rolling papers. Sometimes (35%) a Humidor. While you own no Cigar Mold, half his visits (50%) bring one |
+| **Hydroponic Farmer** | Only through the base game's Seller Referral Service, as one of the four sellers it sends | Chances: tobacco seeds (60%) and corn seeds (40%), papers (50%), corn husks (35%), 2–3 green leaves (35%), 2–3 ears of corn (35%), cigar mold (15%), humidor (25%) |
 | **Farmer** from events, and the nutrifruit crate farmer | Random | Chances: green leaves, corn husks, ears of corn, tobacco seed |
 | **Shady Farmer** | Chemist path, twice a week | Chances: fermented leaves (50%), cured leaves (30%), cigar mold (20%) |
 | **Retired Gunsmith** | Once a week (Gunsmith start, or the contact unlocked) | Always: the 3D Printer chip for fake Hemingway boxes |
@@ -104,9 +106,9 @@ Nothing is bought over the phone: the game's own sellers bring the mod's items a
 | **Lower Level Chemist** (barter) | Random | 2 pods in the bundle he trades for food (35%) |
 | **Upper Level Pharmacist** | Random seller; all his goods are stolen | Chances: a new, full Luxury Pod Device of near-pharma or pharma grade (30%), 1–2 premium refills (30%), stolen like the rest |
 | **Retired Chemist** | Once a week (Chemist start, or the contact unlocked) | Only when his counter has room after his own stock: 2 pods, a refill (50%), the device chip (50%) |
-| **Scavengers** (the general one and the suppliers) | Random | Chances: used pods, refills and devices in random states |
+| **Scavengers** (the general one and the suppliers) | Random | Chances: used pods, refills and devices in random states. The general Scavenger also brings a second-hand Cigar Mold (20%) |
 
-The Retired Farmer's and Retired Gunsmith's counters are already full of base-game stock, so the mod's items go in first (they take only 5 cells and 1 cell) and are never thrown away for lack of room. The Retired Chemist's counter is full of machines; there the base game's stock comes first and the pods only show when there is room left. Seeds also come back from harvests (1–2 per plant).
+The Retired Farmer's and Retired Gunsmith's counters are already full of base-game stock, so the mod's items go in first (5 cells for the farmer, up to 13 with a Humidor and a Cigar Mold, and 1 cell for the gunsmith) and are never thrown away for lack of room. The Retired Chemist's counter is full of machines; there the base game's stock comes first and the pods only show when there is room left. Seeds also come back from harvests (1–2 per plant).
 
 Up to 1.3.0 the items came from Wild Network contacts; those were removed in 1.4.0. Saves that bought those contacts still work: the game ignores entries no mod defines.
 
@@ -157,8 +159,8 @@ The game has no uploader, and its mod scanner refuses mods that publish to the W
 2. Make a folder next to the game's `Mods` folder (for example `<game>\Nicotine Hustle Workshop`) with:
    - `NicotineHustleWorkshopUploader.exe` and its `.exe.config`
    - `steam_api64.dll`, copied from `<game>\Probably Stolen_Data\Plugins\x86_64`
-   - everything in `workshop/`: `workshop.cfg`, `description.txt`, `description_ru.txt`, `changenote.txt`, `preview.png`, `READ ME.txt`
-3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\NicotineHustle`. Later runs upload updates to the same item. Translated Workshop pages come from `title.<language>` and `description_file.<language>` in `workshop.cfg` (Steam API language codes, such as `russian`); each one is sent as its own small update. See `workshop/READ ME.txt`.
+   - everything in `workshop/`: `workshop.cfg`, `description.txt`, `description_ru.txt`, `description_ptbr.txt`, `changenote.txt`, `preview.png`, `READ ME.txt`
+3. Run the exe with Steam open. The first run creates the item (private), saves its id in `published_id.txt` and uploads `..\Mods\NicotineHustle`. Later runs upload updates to the same item. Translated Workshop pages come from `title.<language>` and `description_file.<language>` in `workshop.cfg` (Steam API language codes, such as `russian` and `brazilian`); each one is sent as its own small update. See `workshop/READ ME.txt`.
 
 ## Project layout
 
@@ -196,7 +198,8 @@ src/Patches/FinisherSavePatch.cs  keeps a pod recipe choice out of the game's ow
 src/Patches/ElectronicPartsPatch.cs  lets Electronic Parts repair the Luxury Pod Device
 src/Patches/ScrewdriverPatch.cs      lets the Screwdriver take the Luxury Pod Device apart
 Textures/Items/*.png          sprites (16 px grid)
-Localization/*.csv            text: English, Spanish, Russian
+Localization/*.csv            text: English, Spanish, Russian, and Brazilian Portuguese (ptBR.csv: the game
+                              lists the locale but has no Portuguese yet, so it waits for that)
 art/make_sprites.py           draws the sprites and both previews
 workshop/                     Workshop page (description, change note, preview, uploader settings)
 tools/WorkshopUploader/       the Steam Workshop uploader

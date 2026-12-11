@@ -1,0 +1,110 @@
+# key,value  (the game splits on the first comma; {0} {1} are filled in by the code)
+# Brazilian Portuguese (locale code ptBR). The game has no Portuguese yet (0.46D lists it but leaves it empty and out of the menu), so the names of its machines, perks and items here are ours until it gets an official translation.
+plant_tobacco_name,Tabaco
+plant_corn_name,Milho
+item_tobacco_seed_name,Semente de Tabaco
+item_tobacco_seed_desc,Plante num Sistema Hidropônico. Dá folhas largas de tabaco em cerca de 4 noites. Bebe muita água.
+item_tobacco_leaf_name,Folha de Tabaco Verde
+item_tobacco_leaf_desc,Recém-colhida. Cura sozinha depois de 2 noites na loja, ou em 1 noite dentro de um AgeWell ligado.
+item_tobacco_leaf_cured_name,Folha de Tabaco Curada
+item_tobacco_leaf_cured_desc,Dourada e seca. Enrole com Papel de Seda ou Palha de Milho Seca, ou prense três num Molde de Charuto. Fermenta e vira tabaco escuro num AgeWell ligado ou num Umidor.
+item_tobacco_leaf_fermented_name,Folha de Tabaco Fermentada
+item_tobacco_leaf_fermented_desc,Escura e forte, fermentada no AgeWell. Com Papel de Seda vira cigarros cubanos; três num Molde de Charuto fazem um charuto cubano.
+item_rolling_papers_name,Papel de Seda
+item_rolling_papers_desc,Arraste uma folha de tabaco curada até o livreto (ou selecione o livreto e clique na folha) para enrolar cigarros. Uma folha fermentada enrola cigarros cubanos.
+item_rolling_papers_flavor,Mais fino que um pedido de desculpas oficial da estação.
+item_hand_rolled_cigarettes_name,Cigarros Enrolados à Mão
+item_hand_rolled_cigarettes_desc,Enrolados nos fundos da loja. Clientes atrás de substâncias compram. Só fumantes (perk Vício em Nicotina) podem fumar.
+item_hand_rolled_cigarettes_flavor,Sem marca. Sem selo. Sem perguntas.
+item_cuban_cigarettes_name,Cigarros Cubanos
+item_cuban_cigarettes_desc,Tabaco escuro sem filtro, enrolado com folhas fermentadas. Mais forte e mais caro que os enrolados comuns. Só fumantes (perk Vício em Nicotina) podem fumar.
+item_cuban_cigarettes_flavor,Fumo preto. Hemingway aprovaria.
+item_corn_seed_name,Semente de Milho
+item_corn_seed_desc,Plante num Sistema Hidropônico. Dá espigas e palha de milho em cerca de 3 noites. Resistente.
+item_corn_husks_name,Palha de Milho Seca
+item_corn_husks_desc,Arraste uma folha de tabaco curada até o feixe (ou selecione o feixe e clique na folha) para enrolar cigarros de palha.
+item_corn_husks_flavor,Seca, farfalhante e larga o bastante para enrolar um cigarro.
+item_husk_cigarettes_name,Cigarros de Palha
+item_husk_cigarettes_desc,Tabaco forte enrolado em palha de milho seca e amarrado com barbante. Clientes atrás de substâncias compram. Só fumantes (perk Vício em Nicotina) podem fumar.
+item_husk_cigarettes_flavor,Enrolado devagar. Fumado mais devagar ainda.
+item_corn_ear_name,Espiga de Milho
+item_corn_ear_desc,Comida. Os animais comem na gaiola ou num Dispensador de Ração, e quem compra comida também quer. Ative para debulhar os grãos para pipoca.
+item_corn_ear_flavor,Doce, amarelo e criado debaixo de uma lâmpada.
+item_popcorn_name,Pipoca
+item_popcorn_desc,Uma caixa de pipoca, despejada de uma garrafa. Um petisco para quem compra comida e guloseimas.
+item_popcorn_flavor,Melhor comida durante o drama dos outros.
+item_corn_kernels_name,Grãos de Milho
+item_corn_kernels_desc,Debulhados da espiga. Os animais também comem. Arraste até uma garrafa vazia (uma Garrafa de Cerveja Vazia, ou uma garrafa de água sem água) para fazer pipoca numa Placa Aquecedora.
+item_corn_kernels_flavor,Pequenos, duros e cheios de potencial.
+item_kernel_bottle_name,Garrafa de Grãos de Milho
+item_kernel_bottle_desc,Coloque no espaço de recipiente de uma Placa Aquecedora e ligue a placa: os grãos estouram e a garrafa se enche de pipoca.
+item_kernel_bottle_flavor,Chacoalhe. Faz barulho.
+item_popcorn_bottle_name,Garrafa de Pipoca
+item_popcorn_bottle_desc,Uma garrafa cheia de pipoca. Um petisco para quem compra comida e guloseimas. Ative para despejar a pipoca numa caixa e ficar com a garrafa.
+item_popcorn_bottle_flavor,Tirar as últimas é o verdadeiro desafio.
+tooltip_corn_shell_hint,Ative para debulhar os grãos
+tooltip_kernels_hint,Arraste até uma garrafa vazia para enchê-la
+tooltip_popcorn_bottle_hint,Ative para despejar numa caixa e ficar com a garrafa
+mold_panel_leaves,Folhas
+mold_button_roll,Enrolar Charuto
+mold_need_leaves,O molde precisa de {0} folhas de tabaco curadas.
+tooltip_corn_popping,Na Placa Aquecedora: estourando {0}%
+tooltip_corn_popcorn_hint,Vira pipoca numa Placa Aquecedora ligada
+item_cigar_name,Charuto Enrolado à Mão
+item_cigar_desc,Três folhas curadas prensadas num molde. Ganha valor com o tempo, mais rápido dentro de um AgeWell ligado ou de um Umidor. Só fumantes (perk Vício em Nicotina) podem fumar.
+item_cigar_flavor,Tripa, capote e capa, tudo saído dos fundos da loja.
+item_cuban_cigar_name,Charuto Cubano
+item_cuban_cigar_desc,Enrolado com três folhas fermentadas. Um luxo que ganha valor com o tempo, mais rápido dentro de um AgeWell ligado. Só fumantes (perk Vício em Nicotina) podem fumar.
+item_cuban_cigar_flavor,O anel diz Havana. A estação diz outra coisa.
+item_cigar_mold_name,Molde de Charuto
+item_cigar_mold_desc,Abra e coloque {0} folhas de tabaco curadas (ou arraste-as até o molde), depois aperte Enrolar Charuto. {0} folhas fermentadas fazem um charuto cubano.
+item_cigar_mold_flavor,Cedro, alisado pelas mãos de outra pessoa.
+tooltip_leaf_curing,Curando: {0}/{1} noites
+tooltip_leaf_cured,Curada - pronta para enrolar
+tooltip_leaf_fermented,Fermentada - tabaco escuro
+tooltip_leaf_fermenting,Fermentando: {0}/{1} dias
+tooltip_leaf_fermenting_hint,Fermenta no AgeWell enquanto ele tem energia
+tooltip_leaf_ferment_hint,Fermenta e vira tabaco escuro num AgeWell ligado ou num Umidor
+tooltip_papers_left,Sedas restantes: {0}
+tooltip_husks_left,Palhas restantes: {0}
+tooltip_mold_leaves,Folhas no molde: {0}/{1}
+tooltip_mold_fermented,Fermentadas: {0}
+tooltip_cigar_in_agewell,No AgeWell: envelhece mais rápido enquanto tem energia
+tooltip_leaf_agewell_hint,Cura em 1 noite dentro de um AgeWell ligado
+tooltip_leaf_in_agewell,No AgeWell: cura esta noite se a máquina tiver energia
+item_counterfeit_box_name,Caixa Hemingway Impressa
+item_counterfeit_box_desc,Uma caixa Hemingway falsa e vazia. Arraste um maço de Cigarros Enrolados à Mão ou Cubanos até ela (ou selecione a caixa e clique no maço) para montar um Maço de Cigarros Hemingway falsificado.
+item_counterfeit_box_flavor,O lacre é um adesivo. O adesivo está torto.
+item_box_chip_name,Chip de Impressora 3D (x{0} Caixa Hemingway)
+item_box_chip_desc,Um projeto de Impressora 3D para caixas Hemingway falsas e vazias. Usa Filamento para Impressão 3D.
+# 1.7.0: nicotine pods
+liquid_tobacco_mush,Pasta de Tabaco
+liquid_nicotine,Nicotina
+item_nicotine_pod_name,Pod de Nicotina Descartável
+item_nicotine_pod_desc,Feito num Finalizador Químico com a nicotina do seu próprio tabaco. {0} usos; a pureza define o preço e por quanto tempo ele segura a abstinência. Clientes atrás de substâncias compram. Só fumantes (perk Vício em Nicotina) podem usar.
+item_nicotine_pod_flavor,Doce, suave e acaba em três tragadas.
+item_nicotine_refill_name,Refil de Nicotina
+item_nicotine_refill_desc,Enche um Aparelho Pod de Luxo vazio com {0} usos: arraste até o aparelho, ou selecione o refil e clique no aparelho. Feito num Finalizador Químico; a pureza passa para a carga.
+item_nicotine_refill_flavor,Lacrado para manter o frescor. Supostamente.
+item_pod_device_name,Aparelho Pod de Luxo
+item_pod_device_desc,Recarregável, laqueado e com detalhes dourados. Um Refil de Nicotina dá {0} usos; cada uso desgasta um pouco, e um aparelho gasto para de funcionar até você consertá-lo com Peças Eletrônicas (Comuns). Uma Chave de Fenda desmonta o aparelho. Compradores de luxo pagam bem por um cheio. Só fumantes (perk Vício em Nicotina) podem usar.
+item_pod_device_flavor,Para quem jamais seria visto com um descartável.
+item_pod_chip_name,Chip de Impressora 3D (x{0} Aparelho Pod de Luxo)
+item_pod_chip_desc,Um projeto de Impressora 3D para um Aparelho Pod de Luxo vazio. Usa Filamento para Impressão 3D e Peças Eletrônicas (Comuns).
+tooltip_pod_uses,Usos restantes: {0}/{1}
+tooltip_device_charge,Carga: {0}/{1} usos ({2})
+tooltip_device_empty,Vazio
+tooltip_device_refill_hint,Arraste um Refil de Nicotina até ele para enchê-lo
+tooltip_device_worn_out,Gasto: não funciona mais
+tooltip_refill_hint,Arraste até um Aparelho Pod de Luxo vazio para enchê-lo
+tooltip_leaf_extract_hint,No Liquidificador vira Pasta de Tabaco, para extrair nicotina
+tooltip_device_repair_hint,Arraste Peças Eletrônicas (Comuns) até ele para consertar (+{0} de durabilidade)
+tooltip_device_disassemble_hint,Ou desmonte com uma Chave de Fenda: voltam {0}x Peças Eletrônicas (Comuns) e {1}x Filamento para Impressão 3D
+# 1.7.0: humidor
+item_humidor_name,Umidor
+item_humidor_desc,Uma caixa laqueada que envelhece tabaco sem energia. Folhas curadas dentro dela fermentam e viram tabaco escuro em {0} noites, e os charutos ganham um dia extra de idade por noite. Cabem 12 folhas ou 8 charutos.
+item_humidor_flavor,Mantém a umidade no ponto, e a loja cheirando melhor.
+humidor_panel,Folhas e charutos
+tooltip_leaf_humidor,Fermentando no umidor: {0}/{1} noites
+tooltip_cigar_in_humidor,No umidor: um dia extra de idade por noite
+tooltip_agewell_rate,Este AgeWell: +{0} dias por noite (+1 a cada 125% de Qualidade)

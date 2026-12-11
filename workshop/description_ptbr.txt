@@ -1,0 +1,86 @@
+[h1]Nicotine Hustle[/h1]
+[i]Antes chamado Tobacco Expansion.[/i]
+
+Plante tabaco e milho nos seus Hydroponic Systems, cure e fermente as folhas, e enrole cigarros, cigarros cubanos, cigarros de palha e charutos que ganham valor com o tempo. Extraia nicotina no seu laboratório para fazer pods descartáveis e um pod de luxo recarregável. O milho também alimenta seus animais e vira pipoca numa Heating Plate.
+
+Tudo vem dos próprios vendedores do jogo. Nada é comprado por telefone.
+
+[b]O jogo ainda não tem português[/b], então os nomes abaixo estão como aparecem no jogo em inglês. A tradução do mod já está pronta e aparece sozinha quando o jogo ganhar o idioma.
+
+[h2]Tabaco[/h2]
+[list]
+[*][b]Tobacco Seeds[/b] crescem no Hydroponic System em cerca de 4 noites e dão umas 8 folhas.
+[*][b]Folhas verdes curam[/b] sozinhas depois de 2 noites na loja.
+[*]Folhas curadas [b]fermentam[/b] e viram tabaco escuro no [b]AgeWell[/b]: 3 dias de envelhecimento com a máquina ligada, a mesma regra do vinho (módulos de Quality aceleram). Ou num [b]Humidor[/b] (novo na 1.7): sem energia, 5 noites, cabem 12 folhas ou 8 charutos.
+[/list]
+
+[h2]Cigarros e charutos[/h2]
+[list]
+[*][b]Rolling Papers[/b] (seda, 8 usos) + uma folha curada = [b]Hand-Rolled Cigarettes[/b]. Uma folha fermentada faz [b]Cuban Cigarettes[/b].
+[*][b]Dried Corn Husks[/b] (palha de milho, 4 usos) + uma folha = [b]Corn Husk Cigarettes[/b], o cigarro de palha.
+[*]O [b]Cigar Mold[/b] abre como uma garrafa de vinho: coloque 3 folhas curadas e aperte [i]Roll Cigar[/i]. Três folhas fermentadas fazem um [b]Cuban Cigar[/b].
+[*]Os charutos envelhecem como vinho e ganham valor todo dia, mais rápido num AgeWell ligado ou num Humidor.
+[*]Arraste cigarros enrolados à mão ou cubanos até uma [b]Printed Hemingway Box[/b] para ter o maço falsificado do jogo, o [i]Pack of Hemingway Cigarettes[/i]. Um chip de 3D Printer imprime 4 caixas por filamento.
+[/list]
+Arraste uma folha até a seda, a palha ou o molde, ou selecione o item e clique na folha.
+
+[h2]Milho e pipoca[/h2]
+[list]
+[*][b]Corn Seeds[/b] crescem em cerca de 3 noites e dão espigas, palha e sementes de volta.
+[*]Os animais comem [b]Ears of Corn[/b] e [b]Corn Kernels[/b] na gaiola ou no Livestock Feed Dispenser, e os clientes de comida compram as espigas.
+[*][i]Ative[/i] uma espiga para debulhar, arraste os grãos até uma garrafa vazia, coloque a garrafa numa [b]Heating Plate[/b] e ligue: ela se enche de pipoca. [i]Ative[/i] a garrafa para despejar uma caixa de pipoca e ficar com a garrafa.
+[/list]
+
+[h2]Pods de nicotina (novo na 1.7)[/h2]
+Extraia nicotina do seu próprio tabaco com as máquinas de química do jogo, como o café vira cafeína:
+[olist]
+[*][b]Blender:[/b] folhas curadas ou fermentadas viram Tobacco Mush.
+[*][b]Heating Plate:[/b] aqueça a pasta com álcool a 50–78 °C e ela vira Nicotine. Água quente também funciona, mas rende pouco.
+[*]Filtre a matéria vegetal e seque no [b]Evaporator[/b].
+[*][b]Chem Finisher:[/b] duas receitas novas, o Disposable Nicotine Pod e o Nicotine Refill. O grau de pureza define o preço.
+[/olist]
+[list]
+[*][b]Disposable Nicotine Pod:[/b] 3 usos e acabou.
+[*][b]Luxury Pod Device:[/b] recarregável e cobiçado pelos compradores de luxo. Imprima na 3D Printer com o chip dele (3 filamentos + 2 Electronic Parts, 4 noites) e encha com um [b]Nicotine Refill[/b] para 6 usos. Cada uso desgasta um pouco; Electronic Parts (Common) consertam, e uma Screwdriver desmonta para tirar as peças.
+[*]Os Scavengers acham pods, refis e aparelhos usados nos Dumping Grounds e levam para a sua loja, em todo tipo de estado.
+[/list]
+
+[h2]Onde comprar[/h2]
+[table]
+[tr][th]Vendedor[/th][th]O que traz[/th][/tr]
+[tr][td]Retired Farmer[/td][td]Sementes de tabaco e de milho e seda, toda visita; às vezes um Humidor, e um Cigar Mold até você ter um[/td][/tr]
+[tr][td]Hydroponic Farmer (Seller Referral)[/td][td]Sementes, seda, palha, folhas verdes, espigas, às vezes um Cigar Mold ou um Humidor[/td][/tr]
+[tr][td]Fazendeiros de eventos[/td][td]Folhas verdes, palha, espigas, sementes de tabaco[/td][/tr]
+[tr][td]Shady Farmer[/td][td]Folhas fermentadas e curadas, às vezes um Cigar Mold[/td][/tr]
+[tr][td]Retired Gunsmith[/td][td]O chip de 3D Printer para caixas Hemingway[/td][/tr]
+[tr][td]Lower Level Chemist[/td][td]Pods descartáveis, refis, o chip do aparelho, às vezes um aparelho[/td][/tr]
+[tr][td]Upper Level Pharmacist[/td][td]Um Luxury Pod Device novo e cheio e refis premium (roubados, como tudo dele)[/td][/tr]
+[tr][td]Retired Chemist[/td][td]Pods, um refil e o chip, quando sobra espaço no balcão[/td][/tr]
+[tr][td]Scavengers[/td][td]Pods, refis e aparelhos usados em estados variados; às vezes um Cigar Mold usado[/td][/tr]
+[/table]
+
+[h2]Bom saber[/h2]
+[list]
+[*]As folhas de tabaco são Chemical Supply, como o Dream Cap: os químicos compram.
+[*]Cigarros, charutos e pods são substâncias, então os clientes que compram maços de cigarro também compram. Charutos e o aparelho de pod também interessam aos compradores de luxo.
+[*]Com o perk Nicotine Addiction dá para fumar e vaporizar, como os maços do jogo.
+[*]Feito para a versão 0.46D do jogo. Não pede permissões especiais (sem capabilities).
+[*]Textos em inglês, espanhol e russo; português do Brasil pronto para quando o jogo tiver o idioma.
+[/list]
+
+[h2]O que muda no jogo[/h2]
+[list]
+[*]Adiciona itens novos, duas plantas, dois líquidos, duas receitas no Chem Finisher e uma parte do loot dos Dumping Grounds. Nada do jogo base é removido.
+[*]Economia: uma dúzia de vendedores do jogo (fazendeiros, químicos, o Upper Level Pharmacist, scavengers, o Retired Gunsmith) também trazem os itens do mod.
+[*]Estende o AgeWell (tabaco e charutos na prateleira), a Heating Plate (pipoca) e as reações de calor da química (nicotina), e desenha as plantas novas no Hydroponic System.
+[*]Funciona com o More Device Upgrades: o AgeWell melhorado dele aceita tabaco de novo. Outros mods que substituem essas máquinas, as reações de calor ou o estoque desses vendedores podem não combinar; o Humidor envelhece tabaco sem o AgeWell. Jogado junto com Pen QoL Tweaks, Visible Item Durability, Storage Bay Appearance, Vanilla Machine Animations, Client Demand Highlight e outros sem problemas.
+[/list]
+
+[h2]Saves e desinstalação[/h2]
+[list]
+[*]Funciona com saves existentes. Os itens do mod ficam no save como qualquer outro item.
+[*][b]Antes de remover o mod de vez[/b], venda ou gaste os itens dele (sementes, folhas, seda, cigarros, charutos, milho, pods, o Cigar Mold, os chips de impressora). Um save carregado sem o mod troca esses itens por substitutos, e salvar depois apaga eles. Nicotina e pasta de tabaco nos recipientes somem.
+[*]Se desligar o mod só por um momento, não salve nessa sessão.
+[/list]
+
+Código-fonte: [url={github}]GitHub[/url]
